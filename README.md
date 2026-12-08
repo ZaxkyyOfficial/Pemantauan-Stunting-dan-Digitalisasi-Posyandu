@@ -3,6 +3,11 @@
 
 ---
 
+## Ringkasan Proyek
+**TumbuhSehat** adalah sistem pemantauan stunting dan digitalisasi Posyandu berbasis *offline-first* yang memadukan dashboard surveilans klinis (Express.js) dan aplikasi asisten lapangan (Android Kotlin). Sistem ini mendukung pencatatan antropometri balita, perhitungan Z-Score WHO LMS (Box-Cox), deteksi *faltering*, evaluasi tumbuh kembang/milestone, rekomendasi MPASI pangan lokal, serta sinkronisasi data dua arah yang aman.
+
+---
+
 ## MANDATORY AGENT EXECUTION RULES (ANTI-SLOP DIRECTIVE)
 Setiap Agent yang membaca repositori ini WAJIB mematuhi seluruh klausul di bawah ini sebelum mengeksekusi, memodifikasi, atau membuat kode:
 
@@ -35,4 +40,25 @@ Setiap Agent yang membaca repositori ini WAJIB mematuhi seluruh klausul di bawah
 ## Arsitektur Repositori
 - `backend/`: Server Express.js, MySQL Connection Pool, Redis/Node-Cache, Gzip Level 9, e-PPGBM Export Engine, dan WHO Engine.
 - `mobile/`: Aplikasi Android Kotlin native, Room Database lokal, WorkManager Background Sync, Offline-First WHO Engine, dan Material Clinical UI.
+- `Laporan_Akhir_Projek/`: Dokumen laporan proyek, presentasi, dan dokumentasi tangkapan layar aplikasi/pengujian.
+- `Desain Stich/`: Aset desain UI/UX aplikasi, website, dan pedoman desain (`DESIGN.md`).
 - `.agents/skills/`: Kumpulan skill Anti-Slop (antislop, antislop-code, antislop-ui, antislop-human, antislop-copywriting, antislop-layoutmobile).
+- `db_posyandu_stunting.sql` & `db_supabase_schema.sql`: Skema basis data relasional dan konfigurasi skema cloud.
+
+---
+
+## Tech Stack & Panduan Singkat
+- **Backend & Web**: Node.js, Express.js, MySQL / Supabase, Redis / Node-Cache, JWT & AES-128-CBC (`crypto.js`).
+- **Mobile**: Kotlin, Room Database, WorkManager, Retrofit, ViewModel, Unit Test (`JUnit`).
+- **Menjalankan Backend**: Masuk ke `backend/`, jalankan `npm install`, siapkan `.env` dari `.env.example`, terapkan skema SQL, lalu jalankan `npm start`.
+- **Menjalankan Mobile**: Buka folder `mobile/` di Android Studio, sinkronkan Gradle, lalu jalankan unit test atau build ke emulator/perangkat.
+
+---
+
+## Tim Pengembang
+Dikembangkan oleh mahasiswa **D3 Teknik Informatika — PENS PSDKU Sumenep**:
+- **Mohamad Zaky Bahtiar Arifianto** (`3125522015`)
+- **M. Davana Yudista Firdausy**
+- **Moch. Ilham Abdul Aziz**
+- **Ahmad Yasar Maulana Dais**
+- **Arjuna Lanang Adiwarsana**
