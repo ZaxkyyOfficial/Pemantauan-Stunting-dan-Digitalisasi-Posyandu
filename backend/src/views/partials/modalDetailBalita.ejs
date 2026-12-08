@@ -1,0 +1,2126 @@
+<div class="ts-modal-overlay" id="modalRekamJejak" role="dialog" aria-modal="true" aria-labelledby="modalBalitaNama">
+  <div class="ts-modal-card">
+    
+    <div class="ts-modal-header">
+      <div class="ts-modal-header-main">
+        <div class="ts-modal-title-row">
+          <h2 id="modalBalitaNama" class="ts-modal-title">Rekam Jejak Klinis Balita</h2>
+          <span id="modalBalitaJK" class="ts-tag-jk">-</span>
+          <span id="modalBalitaBadgeStunting" class="badge-status badge-normal">-</span>
+          <span id="modalBalitaBadgeFaltering" class="ts-tag-faltering" style="display:none;">Faltering T/2T</span>
+        </div>
+        <div class="ts-modal-meta-row">
+          <span>NIK: <strong id="modalBalitaNik" class="tnum">-</strong></span>
+          <span class="ts-meta-sep">|</span>
+          <span>Usia: <strong id="modalBalitaUsia" class="tnum">-</strong></span>
+          <span class="ts-meta-sep">|</span>
+          <span>Posyandu: <strong id="modalBalitaPosyandu">-</strong></span>
+          <span class="ts-meta-sep">|</span>
+          <span>Ibu Kandung: <strong id="modalBalitaIbu">-</strong></span>
+        </div>
+      </div>
+      <button type="button" class="ts-modal-close" onclick="closeModalRekamJejak()" aria-label="Tutup Modal">&times;</button>
+    </div>
+
+    <div class="ts-tabs-bar" role="tablist">
+      <button type="button" class="ts-tab-btn active" role="tab" onclick="switchModalTab('tabKms', this)">
+        Grafik Pertumbuhan KMS
+      </button>
+      <button type="button" class="ts-tab-btn" role="tab" onclick="switchModalTab('tabTindakan', this)">
+        Rekam Tindakan Klinis
+      </button>
+      <button type="button" class="ts-tab-btn" role="tab" onclick="switchModalTab('tabPerkembangan', this)">
+        Evaluasi Speech &amp; Motorik
+      </button>
+      <button type="button" class="ts-tab-btn" role="tab" onclick="switchModalTab('tabMenu', this)">
+        Menu MPASI Spesifik
+      </button>
+      <button type="button" class="ts-tab-btn ts-tab-ai" role="tab" onclick="switchModalTab('tabAi', this)">
+        Konsultasi Dokter AI (Groq)
+      </button>
+    </div>
+
+    <div class="ts-modal-body">
+      
+      <div id="tabKms" class="modal-tab-content active">
+        <div class="ts-section-top">
+          <div>
+            <h3 class="ts-section-title">Kurva Pertumbuhan &amp; Lintasan Z-Score Standar WHO</h3>
+            <p class="ts-section-desc">Visualisasi dinamis real-time indeks Z-Score (BB/U &amp; TB/U) dan kurva antropometri terhadap standar Permenkes RI No. 2 Tahun 2020.</p>
+          </div>
+          <div class="ts-chart-switcher">
+            <button type="button" id="btnChartZscore" class="ts-switch-btn active" onclick="renderKmsChart('zscore')">Z-Score (BB/U &amp; TB/U)</button>
+            <button type="button" id="btnChartBbu" class="ts-switch-btn" onclick="renderKmsChart('bbu')">BB / U (Berat kg)</button>
+            <button type="button" id="btnChartTbu" class="ts-switch-btn" onclick="renderKmsChart('tbu')">TB / U (Tinggi cm)</button>
+          </div>
+        </div>
+
+        <div class="ts-chart-box">
+          <canvas id="chartKmsCanvas"></canvas>
+        </div>
+
+        <div class="ts-metrics-strip">
+          <div class="ts-metric-cell">
+            <span class="ts-metric-label">Pengukuran Terakhir</span>
+            <span id="kmsLastDate" class="ts-metric-val tnum">-</span>
+          </div>
+          <div class="ts-metric-cell">
+            <span class="ts-metric-label">Berat / Tinggi Badan</span>
+            <span id="kmsLastBbTb" class="ts-metric-val tnum">-</span>
+          </div>
+          <div class="ts-metric-cell">
+            <span class="ts-metric-label">Z-Score BB/U</span>
+            <span id="kmsLastZBbu" class="ts-metric-val tnum">-</span>
+          </div>
+          <div class="ts-metric-cell">
+            <span class="ts-metric-label">Z-Score TB/U</span>
+            <span id="kmsLastZTbu" class="ts-metric-val tnum">-</span>
+          </div>
+          <div class="ts-metric-cell">
+            <span class="ts-metric-label">Z-Score BB/TB</span>
+            <span id="kmsLastZBbtb" class="ts-metric-val tnum">-</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="tabTindakan" class="modal-tab-content">
+        <div class="ts-section-top">
+          <div>
+            <h3 class="ts-section-title">Riwayat Intervensi &amp; Tindakan Klinis</h3>
+            <p class="ts-section-desc">Dokumentasi pemberian PMT Pemulihan, kapsul Vitamin A, obat cacing, dan rujukan Puskesmas.</p>
+          </div>
+          <button type="button" class="ts-btn-primary" onclick="toggleFormTindakan()">+ Catat Tindakan Baru</button>
+        </div>
+
+        <div id="formTindakanContainer" class="ts-form-panel" style="display:none;">
+          <div class="ts-panel-heading">Form Pencatatan Tindakan Intervensi Balita</div>
+          <div class="ts-grid-2">
+            <div>
+              <label class="ts-field-label" for="inputJenisTindakan">Jenis Tindakan Klinis *</label>
+              <select id="inputJenisTindakan" class="ts-input">
+                <option value="Pemberian PMT Pemulihan">Pemberian PMT Pemulihan</option>
+                <option value="Vitamin A (Kapsul Biru/Merah)">Vitamin A (Kapsul Biru/Merah)</option>
+                <option value="Obat Cacing">Obat Cacing</option>
+                <option value="Imunisasi Dasar">Imunisasi Dasar</option>
+                <option value="Konseling PMBA / MPASI">Konseling PMBA / MPASI</option>
+                <option value="Rujukan Poli Gizi/Anak Puskesmas">Rujukan Poli Gizi/Anak Puskesmas</option>
+              </select>
+            </div>
+            <div>
+              <label class="ts-field-label" for="inputTanggalTindakan">Tanggal Pelaksanaan *</label>
+              <input type="date" id="inputTanggalTindakan" class="ts-input tnum">
+            </div>
+            <div>
+              <label class="ts-field-label" for="inputPetugasTindakan">Petugas / Tenaga Gizi Pelaksana</label>
+              <input type="text" id="inputPetugasTindakan" class="ts-input" placeholder="Nama dokter / bidan / kader">
+            </div>
+            <div>
+              <label class="ts-field-label" for="inputCatatanTindakan">Catatan Tindak Lanjut Medis</label>
+              <input type="text" id="inputCatatanTindakan" class="ts-input" placeholder="Dosis, durasi PMT, atau jadwal kontrol ulang">
+            </div>
+          </div>
+          <div class="ts-form-actions">
+            <button type="button" class="ts-btn-secondary" onclick="toggleFormTindakan()">Batal</button>
+            <button type="button" class="ts-btn-primary" onclick="simpanTindakanBaru()">Simpan Tindakan</button>
+          </div>
+        </div>
+
+        <div class="ts-table-wrap">
+          <table class="ts-table">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Jenis Tindakan</th>
+                <th>Pelaksana</th>
+                <th>Catatan Tindak Lanjut</th>
+              </tr>
+            </thead>
+            <tbody id="tabelTindakanModalBody">
+              <tr><td colspan="4" class="ts-empty-cell">Memuat rekam tindakan...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tabPerkembangan" class="modal-tab-content">
+        <div class="ts-section-top" style="margin-bottom:0.75rem;">
+          <div>
+            <h3 class="ts-section-title">Evaluasi Perkembangan Bicara (Speech) &amp; Motorik</h3>
+            <p class="ts-section-desc">Visualisasi tren historis kematangan bicara serta gerak motorik kasar dan halus sesuai Buku KIA Kemenkes RI.</p>
+          </div>
+        </div>
+
+        <div class="ts-dev-chart-card">
+          <div class="ts-dev-chart-head">
+            <div>
+              <div class="ts-dev-chart-title">Tren Kematangan Bicara (Speech) &amp; Motorik per Evaluasi</div>
+              <div class="ts-dev-chart-sub">Skala 1: Perlu Stimulasi &bull; 2: Sesuai Usia &bull; 3: Aktif / Advanced</div>
+            </div>
+            <div class="ts-dev-summary-row">
+              <span class="ts-dev-pill tnum" id="devLatestSpeechVal">Speech: -</span>
+              <span class="ts-dev-pill tnum" id="devLatestMotorikVal">Motorik: -</span>
+              <span class="ts-dev-pill tnum" id="devTotalEvalCount">0 Sesi</span>
+            </div>
+          </div>
+
+          <div id="speechMotorikChartLoading" class="ts-dev-state-box" style="display:none;">
+            Memuat riwayat evaluasi speech &amp; motorik...
+          </div>
+
+          <div id="speechMotorikChartError" class="ts-dev-state-box ts-dev-state-error" style="display:none;">
+            <span id="speechMotorikChartErrorText">Gagal memuat riwayat perkembangan.</span>
+            <button type="button" class="ts-btn-secondary" style="padding:0.25rem 0.65rem; font-size:0.75rem;" onclick="loadSpeechMotorikHistory(currentDetailAnakId)">Muat Ulang</button>
+          </div>
+
+          <div id="speechMotorikChartEmpty" class="ts-dev-state-box" style="display:none;">
+            Belum ada riwayat evaluasi speech &amp; motorik untuk balita ini. Simpan evaluasi pertama pada formulir di bawah untuk mulai mencatat tren.
+          </div>
+
+          <div id="speechMotorikChartWrap" class="ts-dev-chart-box">
+            <canvas id="chartSpeechMotorikCanvas" role="img" aria-label="Grafik tren historis evaluasi speech dan motorik balita"></canvas>
+          </div>
+        </div>
+
+        <div class="ts-grid-2" style="margin-bottom:0.75rem;">
+          <div class="ts-form-panel">
+            <div class="ts-panel-heading">1. Perkembangan Bicara &amp; Bahasa (Speech)</div>
+            <label class="ts-field-label" for="modalSelectSpeech">Status Kematangan Bicara</label>
+            <select id="modalSelectSpeech" class="ts-input" style="margin-bottom:0.55rem;">
+              <option value="Aktif / Advanced">Aktif / Advanced</option>
+              <option value="Sesuai Usia">Sesuai Usia</option>
+              <option value="Perlu Stimulasi">Perlu Stimulasi</option>
+              <option value="Terlambat / Suspek Speech Delay">Terlambat / Suspek Speech Delay</option>
+            </select>
+            <div id="helperMilestoneSpeech" class="ts-milestone-helper" role="note" aria-live="polite">
+              <svg class="ts-milestone-helper-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18h6" />
+                <path d="M10 22h4" />
+                <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+              </svg>
+              <div>
+                <div id="helperMilestoneSpeechTitle" class="ts-milestone-helper-title">Acuan Buku KIA:</div>
+                <div id="helperMilestoneSpeechText" class="ts-milestone-helper-body">Memuat acuan perkembangan bahasa...</div>
+              </div>
+            </div>
+            <label class="ts-field-label" for="modalCatatanSpeech">Catatan Observasi Kemampuan Bahasa</label>
+            <textarea id="modalCatatanSpeech" rows="2" class="ts-input" placeholder="Contoh: Mampu mengucapkan 3-5 kata bermakna, menoleh saat dipanggil..."></textarea>
+          </div>
+
+          <div class="ts-form-panel">
+            <div class="ts-panel-heading">2. Perkembangan Motorik (Kasar &amp; Halus)</div>
+            <label class="ts-field-label" for="modalSelectMotorik">Status Gerak Motorik</label>
+            <select id="modalSelectMotorik" class="ts-input" style="margin-bottom:0.55rem;">
+              <option value="Normal / Aktif">Normal / Aktif (Advanced)</option>
+              <option value="Sesuai Usia">Sesuai Usia</option>
+              <option value="Perlu Stimulasi">Perlu Stimulasi</option>
+              <option value="Gangguan Motorik">Gangguan Motorik</option>
+            </select>
+            <div id="helperMilestoneMotorik" class="ts-milestone-helper" role="note" aria-live="polite">
+              <svg class="ts-milestone-helper-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18h6" />
+                <path d="M10 22h4" />
+                <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+              </svg>
+              <div>
+                <div id="helperMilestoneMotorikTitle" class="ts-milestone-helper-title">Acuan Buku KIA:</div>
+                <div id="helperMilestoneMotorikText" class="ts-milestone-helper-body">Memuat acuan perkembangan motorik...</div>
+              </div>
+            </div>
+            <label class="ts-field-label" for="modalCatatanMotorik">Catatan Observasi Motorik Kasar &amp; Halus</label>
+            <textarea id="modalCatatanMotorik" rows="2" class="ts-input" placeholder="Contoh: Berjalan mandiri stabil, mampu menjimpit benda kecil dan menyusun balok..."></textarea>
+          </div>
+        </div>
+
+        <div class="ts-redflags-accordion">
+          <button type="button" id="btnToggleRedFlags" class="ts-redflags-toggle" aria-expanded="false" aria-controls="panelRedFlagsContent" onclick="toggleRedFlagsAccordion()">
+            <span style="display:inline-flex; align-items:center; gap:0.45rem;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              <span>Lihat Tanda Bahaya (Red Flags)</span>
+            </span>
+            <span id="redFlagsToggleHint" class="ts-redflags-hint">Buka Daftar</span>
+          </button>
+          <div id="panelRedFlagsContent" class="ts-redflags-panel" style="display:none;">
+            <div class="ts-redflags-grid">
+              <div>
+                <div class="ts-redflags-col-title">Tanda Bahaya Bicara (Speech)</div>
+                <ul id="listRedFlagsSpeech" class="ts-redflags-list"></ul>
+              </div>
+              <div>
+                <div class="ts-redflags-col-title">Tanda Bahaya Motorik</div>
+                <ul id="listRedFlagsMotorik" class="ts-redflags-list"></ul>
+              </div>
+            </div>
+            <div class="ts-redflags-note">Jika ditemukan salah satu tanda bahaya di atas, pilih status Perlu Stimulasi atau Terlambat/Gangguan serta rujuk ke Puskesmas.</div>
+          </div>
+        </div>
+
+        <div id="perkembanganFeedback" class="ts-feedback-banner" style="display:none;"></div>
+
+        <div class="ts-form-actions" style="justify-content:space-between; align-items:center; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <label class="ts-field-label" for="modalTanggalEvaluasi" style="margin-bottom:0;">Tanggal Evaluasi</label>
+            <input type="date" id="modalTanggalEvaluasi" class="ts-input tnum" style="width:auto;">
+          </div>
+          <button type="button" id="btnSimpanPerkembangan" class="ts-btn-primary" onclick="simpanEvaluasiPerkembangan()">Simpan Evaluasi Speech &amp; Motorik</button>
+        </div>
+      </div>
+
+      <div id="tabMenu" class="modal-tab-content">
+        <div class="ts-section-top">
+          <div>
+            <h3 class="ts-section-title">Manajemen Preskripsi Menu MPASI Spesifik Balita</h3>
+            <p class="ts-section-desc">Tambahkan atau perbarui rekomendasi menu MPASI pangan lokal pada tabel <code>rekomendasi_diberikan</code> dan profil sasaran balita.</p>
+          </div>
+          <button type="button" class="ts-btn-secondary" onclick="resetFormRekomendasiMpasi()">Reset Form Baru</button>
+        </div>
+
+        <div class="ts-form-panel" style="margin-bottom:1.25rem;">
+          <div class="ts-panel-heading" id="formMpasiHeading">Form Tambah / Modifikasi Rekomendasi Menu MPASI</div>
+          <input type="hidden" id="modalRekomendasiId" value="">
+          
+          <div class="ts-grid-2" style="margin-bottom:0.75rem;">
+            <div>
+              <label class="ts-field-label" for="modalSelectResepKatalog">Pilih Formula dari Katalog MPASI Lokal (Opsional)</label>
+              <select id="modalSelectResepKatalog" class="ts-input" onchange="pilihResepKatalogModal()">
+                <option value="">-- Kustom / Pilih Resep Standar Puskesmas --</option>
+              </select>
+            </div>
+            <div>
+              <label class="ts-field-label" for="modalTanggalRekomendasi">Tanggal Pemberian Preskripsi *</label>
+              <input type="date" id="modalTanggalRekomendasi" class="ts-input tnum">
+            </div>
+          </div>
+
+          <div style="margin-bottom:0.75rem;">
+            <label class="ts-field-label" for="modalInputMenuSpesifik">Preskripsi Menu MPASI, Takaran Porsi, &amp; Frekuensi Makan Harian *</label>
+            <textarea id="modalInputMenuSpesifik" rows="3" class="ts-input" placeholder="Contoh: Nasi Tim Ikan Kembung (40g) & Hati Ayam Daun Kelor (415 kkal, 18.5g Protein, 4.2mg Fe) - 3x makan utama + 2x selingan padat gizi."></textarea>
+            <div style="font-size:0.6875rem; color:#475569; margin-top:0.25rem;">
+              Tersimpan ke tabel <strong>rekomendasi_diberikan</strong> dan tersinkronisasi langsung dengan aplikasi Android Kader Posyandu.
+            </div>
+          </div>
+
+          <div id="mpasiModalFeedback" class="ts-feedback-banner" style="display:none;"></div>
+
+          <div class="ts-form-actions">
+            <button type="button" id="btnSubmitMpasiModal" class="ts-btn-primary" onclick="simpanRekomendasiMpasiModal()">
+              Simpan Rekomendasi Menu MPASI
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="ts-panel-heading" style="margin-bottom:0.5rem;">Riwayat Preskripsi Menu pada Tabel <code>rekomendasi_diberikan</code></div>
+          <div class="ts-table-wrap">
+            <table class="ts-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Formula Katalog</th>
+                  <th>Detail Preskripsi &amp; Catatan Takaran Gizi</th>
+                  <th style="width:90px; text-align:center;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tabelRekomendasiMpasiBody">
+                <tr><td colspan="4" class="ts-empty-cell">Belum ada riwayat preskripsi menu tercatat.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="tabAi" class="modal-tab-content">
+        <div class="ts-ai-header-card">
+          <div>
+            <div class="ts-ai-eyebrow">SISTEM PENDUKUNG KEPUTUSAN KLINIS &bull; PEDOMAN GIZI KEMENKES RI</div>
+            <h3 class="ts-ai-title">Konsultasi Dokter Spesialis Anak &amp; Gizi AI (Groq Llama-3.3-70B)</h3>
+            <p class="ts-ai-sub">Konteks aktif: <span id="aiContextSummary" class="tnum">Memuat parameter antropometri, Z-Score, dan perkembangan...</span></p>
+          </div>
+          <button type="button" id="btnRunAi" class="ts-btn-terracotta" onclick="jalankanKonsultasiAiModal('')">
+            Analisis Otomatis Kemenkes RI
+          </button>
+        </div>
+
+        <div class="ts-ai-chat-bar">
+          <div class="ts-quick-prompts">
+            <span style="font-size:0.6875rem; font-weight:700; color:#475569;">Topik Cepat:</span>
+            <button type="button" class="ts-chip-btn" onclick="setPertanyaanAi('Susunkan jadwal dan takaran menu MPASI lokal kaya protein hewani dan zat besi sesuai PMBA Kemenkes RI untuk usia dan Z-Score anak ini.')">Menu MPASI Kemenkes RI</button>
+            <button type="button" class="ts-chip-btn" onclick="setPertanyaanAi('Analisis korelasi status Z-Score dengan perkembangan bicara (speech) dan motorik balita ini serta langkah stimulasinya.')">Evaluasi Speech &amp; Motorik</button>
+            <button type="button" class="ts-chip-btn" onclick="setPertanyaanAi('Apakah balita ini memerlukan rujukan poli gizi Puskesmas dan pemberian PMT Pemulihan 90 hari?')">Protokol Rujukan &amp; PMT</button>
+          </div>
+          <div class="ts-chat-input-row">
+            <input type="text" id="inputPertanyaanAi" class="ts-input" placeholder="Tulis pertanyaan klinis atau konsultasi kasus gizi spesifik ke AI Groq..." onkeydown="if(event.key==='Enter'){event.preventDefault();kirimPertanyaanAiManual();}">
+            <button type="button" id="btnSendChatAi" class="ts-btn-primary" onclick="kirimPertanyaanAiManual()">Kirim Konsultasi</button>
+          </div>
+        </div>
+
+        <div id="aiLoadingIndicator" class="ts-ai-loading" style="display:none;">
+          <div class="ts-spinner"></div>
+          <div style="font-size:0.8125rem; font-weight:700; color:#0C2E28; margin-top:0.6rem;">Menghubungi Groq Llama-3.3-70B Clinical Engine...</div>
+          <div style="font-size:0.75rem; color:#475569;">Menyintesis matriks antropometri WHO, status motorik/speech, dan standar PMBA Kemenkes RI.</div>
+        </div>
+
+        <div id="aiResultContainer" style="display:none;">
+          <div id="aiChatHistoryBox" class="ts-chat-thread"></div>
+
+          <div class="ts-ai-risk-banner" id="aiRiskBanner">
+            <div>
+              <span style="font-size:0.6875rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">Tingkat Risiko Klinis:</span>
+              <strong id="aiTingkatRisiko" style="font-size:0.875rem; margin-left:0.4rem;">-</strong>
+            </div>
+            <span id="aiPedomanTag" style="font-size:0.6875rem; font-weight:600;">Acuan: Permenkes RI No. 2/2020 &amp; PMBA</span>
+          </div>
+
+          <div class="ts-grid-2" style="margin-bottom:0.85rem;">
+            <div class="ts-ai-card">
+              <div class="ts-ai-card-title">1. Evaluasi Pertumbuhan &amp; Status Gizi (WHO / Kemenkes)</div>
+              <div id="aiEvaluasiGizi" class="ts-ai-card-body">-</div>
+            </div>
+            <div class="ts-ai-card">
+              <div class="ts-ai-card-title">2. Evaluasi Perkembangan Speech &amp; Motorik</div>
+              <div id="aiEvaluasiSpeech" class="ts-ai-card-body">-</div>
+            </div>
+          </div>
+
+          <div class="ts-ai-card ts-ai-card-warn" style="margin-bottom:0.85rem;">
+            <div class="ts-ai-card-title" style="color:#9A3815;">3. Rekomendasi Intervensi &amp; Rujukan Dokter Puskesmas</div>
+            <div id="aiRekomendasiDokter" class="ts-ai-card-body" style="color:#7C2D12;">-</div>
+          </div>
+
+          <div class="ts-ai-card ts-ai-card-sage">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem; flex-wrap:wrap; gap:0.5rem;">
+              <div class="ts-ai-card-title" style="color:#0C2E28; margin-bottom:0;">4. Preskripsi Menu MPASI Pangan Lokal (Standar Kemenkes RI)</div>
+              <button type="button" class="ts-btn-apply-menu" onclick="terapkanMenuAiKeBalita()">
+                Terapkan ke Menu MPASI Balita
+              </button>
+            </div>
+            <div id="aiResepMenu" class="ts-ai-card-body" style="color:#0F172A;">-</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="ts-modal-footer">
+      <span style="font-size:0.75rem; color:#475569;">Surveilans Gizi TumbuhSehat &bull; Standar Antropometri Permenkes RI No. 2 Tahun 2020</span>
+      <button type="button" class="ts-btn-secondary" onclick="closeModalRekamJejak()">Tutup Panel</button>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  @keyframes tsSpin { to { transform: rotate(360deg); } }
+  @keyframes tsFadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+  .ts-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.62);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    overflow-y: auto;
+  }
+
+  .ts-modal-card {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 980px;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: none;
+  }
+
+  .ts-modal-header {
+    padding: 1.15rem 1.5rem;
+    background: #0C2E28;
+    color: #FFFFFF;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid #16433B;
+  }
+
+  .ts-modal-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.35rem;
+  }
+
+  .ts-modal-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0;
+  }
+
+  .ts-tag-jk {
+    font-size: 0.6875rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #16433B;
+    color: #E2E8F0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-weight: 600;
+  }
+
+  .ts-tag-faltering {
+    font-size: 0.6875rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #FAECE7;
+    color: #C85A32;
+    border: 1px solid #C85A32;
+    font-weight: 700;
+  }
+
+  .ts-modal-meta-row {
+    font-size: 0.75rem;
+    color: #CBD5E1;
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .ts-meta-sep { color: #64748B; }
+
+  .ts-modal-close {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    color: #FFFFFF;
+    width: 32px;
+    height: 32px;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease;
+  }
+
+  .ts-modal-close:hover {
+    background: #16433B;
+  }
+
+  .ts-tabs-bar {
+    display: flex;
+    background: #F8FAFC;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 0 1.25rem;
+    gap: 0.25rem;
+    overflow-x: auto;
+  }
+
+  .ts-tab-btn {
+    padding: 0.8rem 1rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #475569;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .ts-tab-btn:hover {
+    color: #0C2E28;
+    background: #F1F5F9;
+  }
+
+  .ts-tab-btn.active {
+    color: #0C2E28 !important;
+    background: #FFFFFF;
+    border-bottom: 3px solid #0C2E28 !important;
+    font-weight: 700 !important;
+  }
+
+  .ts-tab-btn.ts-tab-ai {
+    color: #C85A32;
+    font-weight: 600;
+  }
+
+  .ts-tab-btn.ts-tab-ai.active {
+    color: #0C2E28 !important;
+    border-bottom: 3px solid #0C2E28 !important;
+  }
+
+  .ts-modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.25rem 1.5rem;
+    background: #FFFFFF;
+  }
+
+  .modal-tab-content {
+    display: none;
+    animation: tsFadeIn 0.18s ease-out;
+  }
+
+  .modal-tab-content.active {
+    display: block;
+  }
+
+  .ts-section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .ts-section-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #0C2E28;
+    margin: 0;
+  }
+
+  .ts-section-desc {
+    font-size: 0.75rem;
+    color: #475569;
+    margin-top: 2px;
+  }
+
+  .ts-chart-switcher {
+    display: inline-flex;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .ts-switch-btn {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #475569;
+    background: transparent;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .ts-switch-btn.active {
+    background: #0C2E28;
+    color: #FFFFFF;
+  }
+
+  .ts-chart-box {
+    height: 300px;
+    width: 100%;
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+    padding: 0.75rem;
+  }
+
+  .ts-metrics-strip {
+    margin-top: 0.85rem;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+  }
+
+  .ts-metric-cell {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+    padding: 0.6rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ts-metric-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+  }
+
+  .ts-metric-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #0C2E28;
+  }
+
+  .ts-form-panel {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+    padding: 1rem;
+  }
+
+  .ts-panel-heading {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #0C2E28;
+    margin-bottom: 0.75rem;
+  }
+
+  .ts-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+
+  .ts-field-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 0.3rem;
+  }
+
+  .ts-input {
+    width: 100%;
+    padding: 0.45rem 0.65rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8125rem;
+    color: #0F172A;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    outline: none;
+  }
+
+  .ts-input:focus {
+    border-color: #0C2E28;
+  }
+
+  .ts-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .ts-btn-primary {
+    padding: 0.45rem 1rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    background: #0C2E28;
+    color: #FFFFFF;
+    border: 1px solid #0C2E28;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .ts-btn-primary:hover {
+    background: #16433B;
+  }
+
+  .ts-btn-secondary {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    background: #FFFFFF;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .ts-btn-secondary:hover {
+    background: #F1F5F9;
+  }
+
+  .ts-btn-terracotta {
+    padding: 0.55rem 1rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    background: #C85A32;
+    color: #FFFFFF;
+    border: 1px solid #C85A32;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .ts-table-wrap {
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .ts-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+  }
+
+  .ts-table th {
+    background: #F1F5F9;
+    color: #334155;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  .ts-table td {
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid #E2E8F0;
+    color: #0F172A;
+    vertical-align: top;
+  }
+
+  .ts-empty-cell {
+    text-align: center;
+    padding: 1.5rem !important;
+    color: #64748B !important;
+  }
+
+  .ts-feedback-banner {
+    padding: 0.6rem 0.85rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #EBF2EC;
+    color: #0C2E28;
+    border: 1px solid #4E8752;
+    margin-bottom: 0.75rem;
+  }
+
+  .ts-ai-header-card {
+    background: #0C2E28;
+    border: 1px solid #16433B;
+    border-radius: 4px;
+    padding: 1rem 1.25rem;
+    color: #FFFFFF;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .ts-ai-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: #A7F3D0;
+    letter-spacing: 0.04em;
+  }
+
+  .ts-ai-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0.2rem 0;
+  }
+
+  .ts-ai-sub {
+    font-size: 0.75rem;
+    color: #CBD5E1;
+    margin: 0;
+  }
+
+  .ts-ai-chat-bar {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .ts-quick-prompts {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.6rem;
+  }
+
+  .ts-chip-btn {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #0C2E28;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .ts-chip-btn:hover {
+    background: #EBF2EC;
+    border-color: #4E8752;
+  }
+
+  .ts-chat-input-row {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .ts-ai-loading {
+    text-align: center;
+    padding: 1.75rem 1rem;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+  }
+
+  .ts-spinner {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    border: 3px solid #CBD5E1;
+    border-top-color: #0C2E28;
+    border-radius: 50%;
+    animation: tsSpin 0.8s linear infinite;
+  }
+
+  .ts-chat-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .ts-chat-bubble-user {
+    align-self: flex-end;
+    background: #0C2E28;
+    color: #FFFFFF;
+    padding: 0.55rem 0.85rem;
+    border-radius: 4px;
+    font-size: 0.8125rem;
+    max-width: 85%;
+  }
+
+  .ts-chat-bubble-ai {
+    align-self: flex-start;
+    background: #F8FAFC;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+    padding: 0.65rem 0.9rem;
+    border-radius: 4px;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    width: 100%;
+    white-space: pre-line;
+  }
+
+  .ts-ai-risk-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0.9rem;
+    background: #EBF2EC;
+    border: 1px solid #4E8752;
+    color: #0C2E28;
+    border-radius: 4px;
+    margin-bottom: 0.85rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .ts-ai-card {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+  }
+
+  .ts-ai-card-warn {
+    background: #FAECE7;
+    border-color: #C85A32;
+  }
+
+  .ts-ai-card-sage {
+    background: #EBF2EC;
+    border-color: #4E8752;
+  }
+
+  .ts-ai-card-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #0C2E28;
+    margin-bottom: 0.35rem;
+  }
+
+  .ts-ai-card-body {
+    font-size: 0.8125rem;
+    color: #0F172A;
+    line-height: 1.5;
+    white-space: pre-line;
+  }
+
+  .ts-btn-apply-menu {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: #0C2E28;
+    color: #FFFFFF;
+    border: 1px solid #0C2E28;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .ts-modal-footer {
+    padding: 0.85rem 1.5rem;
+    background: #F8FAFC;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .ts-dev-chart-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .ts-dev-chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.55rem;
+  }
+
+  .ts-dev-chart-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #0C2E28;
+  }
+
+  .ts-dev-chart-sub {
+    font-size: 0.6875rem;
+    color: #475569;
+    margin-top: 2px;
+  }
+
+  .ts-dev-summary-row {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .ts-dev-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    border-radius: 4px;
+    background: #F8FAFC;
+    color: #0C2E28;
+    border: 1px solid #E2E8F0;
+  }
+
+  .ts-dev-pill-sage {
+    background: #EBF2EC;
+    border-color: #4E8752;
+    color: #0C2E28;
+  }
+
+  .ts-dev-pill-warn {
+    background: #FAECE7;
+    border-color: #C85A32;
+    color: #9A3815;
+  }
+
+  .ts-dev-chart-box {
+    height: 190px;
+    width: 100%;
+    position: relative;
+  }
+
+  .ts-dev-state-box {
+    padding: 1rem;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 4px;
+    color: #475569;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  .ts-dev-state-error {
+    background: #FAECE7;
+    border-color: #C85A32;
+    color: #9A3815;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .ts-tab-btn:focus-visible,
+  .ts-btn-primary:focus-visible,
+  .ts-btn-secondary:focus-visible,
+  .ts-btn-terracotta:focus-visible,
+  .ts-modal-close:focus-visible,
+  .ts-switch-btn:focus-visible,
+  .ts-chip-btn:focus-visible,
+  .ts-input:focus-visible {
+    outline: 2px solid #0C2E28;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 720px) {
+    .ts-grid-2 {
+      grid-template-columns: 1fr;
+    }
+
+    .ts-metrics-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ts-dev-chart-box {
+      height: 175px;
+    }
+
+    .ts-redflags-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ts-milestone-helper {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    background: #EBF2EC;
+    border: 1px solid #C5DBC7;
+    border-radius: 4px;
+    padding: 0.5rem 0.65rem;
+    margin-bottom: 0.65rem;
+    color: #0C2E28;
+  }
+
+  .ts-milestone-helper-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: #0C2E28;
+  }
+
+  .ts-milestone-helper-title {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: #0C2E28;
+    margin-bottom: 2px;
+  }
+
+  .ts-milestone-helper-body {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: #0C2E28;
+  }
+
+  .ts-redflags-accordion {
+    margin-bottom: 0.75rem;
+    border: 1px solid #C85A32;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #FFFFFF;
+  }
+
+  .ts-redflags-toggle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.85rem;
+    background: #FAECE7;
+    color: #9A3815;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .ts-redflags-toggle:hover {
+    background: #F6DDD3;
+  }
+
+  .ts-redflags-toggle:focus-visible {
+    outline: 2px solid #0C2E28;
+    outline-offset: -2px;
+  }
+
+  .ts-redflags-hint {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #9A3815;
+  }
+
+  .ts-redflags-panel {
+    padding: 0.75rem 0.9rem;
+    background: #FFF5F2;
+    border-top: 1px solid #EBC4B5;
+  }
+
+  .ts-redflags-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .ts-redflags-col-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #9A3815;
+    margin-bottom: 0.35rem;
+  }
+
+  .ts-redflags-list {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: #0F172A;
+  }
+
+  .ts-redflags-note {
+    margin-top: 0.6rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #EBC4B5;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #9A3815;
+  }
+</style>
+
+<script src="/public/js/milestones.js"></script>
+<script>
+  let currentDetailAnakId = null;
+  let currentDetailData = null;
+  let chartKmsInstance = null;
+  let chartSpeechMotorikInstance = null;
+  let currentSpeechMotorikHistory = [];
+  let activeKmsMetric = 'zscore';
+  let lastAiMenuRecommendation = '';
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      const modal = document.getElementById('modalRekamJejak');
+      if (modal && modal.style.display === 'flex') {
+        closeModalRekamJejak();
+      }
+    }
+  });
+
+  function toggleRedFlagsAccordion(forceClose = false) {
+    const panel = document.getElementById('panelRedFlagsContent');
+    const btn = document.getElementById('btnToggleRedFlags');
+    const hint = document.getElementById('redFlagsToggleHint');
+    if (!panel || !btn) return;
+    const isOpen = panel.style.display === 'block';
+    const nextOpen = forceClose ? false : !isOpen;
+    panel.style.display = nextOpen ? 'block' : 'none';
+    btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    if (hint) hint.textContent = nextOpen ? 'Tutup Daftar' : 'Buka Daftar';
+  }
+
+  function renderMilestoneGuidance(usiaBulan) {
+    const api = window.TumbuhSehatMilestones;
+    if (!api) return;
+    const parsedAge = Number.isFinite(Number(usiaBulan)) ? Math.max(0, Math.floor(Number(usiaBulan))) : 0;
+    const milestone = api.getMilestoneForAge(parsedAge);
+
+    const speechTitle = document.getElementById('helperMilestoneSpeechTitle');
+    const speechBody = document.getElementById('helperMilestoneSpeechText');
+    const motorikTitle = document.getElementById('helperMilestoneMotorikTitle');
+    const motorikBody = document.getElementById('helperMilestoneMotorikText');
+    const heading = `Acuan Usia ${parsedAge} bln (Standar Buku KIA ${milestone.label}):`;
+
+    if (speechTitle) speechTitle.textContent = heading;
+    if (speechBody) speechBody.textContent = milestone.speech;
+    if (motorikTitle) motorikTitle.textContent = heading;
+    if (motorikBody) motorikBody.textContent = milestone.motorik;
+
+    const fillList = (elId, items) => {
+      const ul = document.getElementById(elId);
+      if (!ul) return;
+      ul.innerHTML = '';
+      (items || []).forEach((text) => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        ul.appendChild(li);
+      });
+    };
+
+    fillList('listRedFlagsSpeech', api.RED_FLAGS.speech);
+    fillList('listRedFlagsMotorik', api.RED_FLAGS.motorik);
+  }
+
+  async function bukaModalRekamJejak(anakId) {
+    currentDetailAnakId = anakId;
+    const modal = document.getElementById('modalRekamJejak');
+    if (!modal) return;
+    modal.style.display = 'flex';
+    toggleRedFlagsAccordion(true);
+
+    const todayStr = new Date().toISOString().split('T')[0];
+    document.getElementById('inputTanggalTindakan').value = todayStr;
+    document.getElementById('modalTanggalRekomendasi').value = todayStr;
+    const tglEvalInput = document.getElementById('modalTanggalEvaluasi');
+    if (tglEvalInput) tglEvalInput.value = todayStr;
+    document.getElementById('modalRekomendasiId').value = '';
+    document.getElementById('aiChatHistoryBox').innerHTML = '';
+
+    try {
+      const [detailRes] = await Promise.all([
+        fetch(`/api/v1/balita/${anakId}/detail-lengkap`),
+        loadSpeechMotorikHistory(anakId),
+      ]);
+      const json = await detailRes.json();
+      if (!json.sukses || !json.data) {
+        alert(json.pesan || 'Gagal memuat rekam jejak balita');
+        return;
+      }
+      currentDetailData = json.data;
+      populateModalData(json.data);
+    } catch (e) {
+      console.error(e);
+      alert('Terjadi kesalahan memuat data balita');
+    }
+  }
+
+  function closeModalRekamJejak() {
+    const modal = document.getElementById('modalRekamJejak');
+    if (modal) modal.style.display = 'none';
+  }
+
+  function switchModalTab(tabId, btn) {
+    document.querySelectorAll('.modal-tab-content').forEach(el => {
+      el.classList.remove('active');
+      el.style.display = 'none';
+    });
+    document.querySelectorAll('.ts-tab-btn').forEach(el => el.classList.remove('active'));
+
+    const target = document.getElementById(tabId);
+    if (target) {
+      target.style.display = 'block';
+      target.classList.add('active');
+    }
+    if (btn) btn.classList.add('active');
+
+    if (tabId === 'tabKms') {
+      setTimeout(() => renderKmsChart(activeKmsMetric), 40);
+    } else if (tabId === 'tabPerkembangan') {
+      setTimeout(() => renderSpeechMotorikChart(currentSpeechMotorikHistory), 40);
+    }
+  }
+
+  function setSelectValueSafely(selectId, value, fallbackValue) {
+    const sel = document.getElementById(selectId);
+    if (!sel) return;
+    const candidate = value || fallbackValue;
+    const hasOption = Array.from(sel.options).some(opt => opt.value === candidate);
+    if (hasOption) {
+      sel.value = candidate;
+    } else if (candidate) {
+      const opt = document.createElement('option');
+      opt.value = candidate;
+      opt.textContent = candidate;
+      sel.appendChild(opt);
+      sel.value = candidate;
+    } else {
+      sel.value = fallbackValue;
+    }
+  }
+
+  function populateModalData(data) {
+    const a = data.anak;
+    document.getElementById('modalBalitaNama').textContent = a.nama_lengkap;
+    document.getElementById('modalBalitaJK').textContent = a.jenis_kelamin === 'L' ? 'Laki-laki (L)' : 'Perempuan (P)';
+    document.getElementById('modalBalitaNik').textContent = a.nik || 'NIK Tidak Terdaftar';
+    document.getElementById('modalBalitaUsia').textContent = `${a.usiaBulan} Bulan`;
+    document.getElementById('modalBalitaPosyandu').textContent = a.nama_posyandu || 'Posyandu Binaan';
+    document.getElementById('modalBalitaIbu').textContent = a.nama_ibu || '-';
+
+    const measurements = data.pengukuran || [];
+    const latestMeasure = measurements.length > 0 ? measurements[measurements.length - 1] : null;
+
+    const badgeStunting = document.getElementById('modalBalitaBadgeStunting');
+    if (badgeStunting) {
+      const status = latestMeasure ? latestMeasure.status_stunting : 'Normal';
+      badgeStunting.textContent = status || 'Normal';
+      badgeStunting.className = 'badge-status ' + (
+        status === 'Severely Stunted' ? 'badge-severely' :
+        (status === 'Stunted' ? 'badge-stunted' : 'badge-normal')
+      );
+    }
+
+    const badgeFaltering = document.getElementById('modalBalitaBadgeFaltering');
+    if (badgeFaltering) {
+      badgeFaltering.style.display = (latestMeasure && Number(latestMeasure.indikasi_faltering) === 1) ? 'inline-block' : 'none';
+    }
+
+    document.getElementById('kmsLastDate').textContent = latestMeasure ? latestMeasure.tanggal_ukur : 'Belum Diukur';
+    document.getElementById('kmsLastBbTb').textContent = latestMeasure
+      ? `${Number(latestMeasure.berat_badan).toFixed(2)} kg / ${Number(latestMeasure.tinggi_badan).toFixed(2)} cm`
+      : '-';
+    document.getElementById('kmsLastZBbu').textContent = (latestMeasure && latestMeasure.zscore_bbu !== null)
+      ? `${Number(latestMeasure.zscore_bbu).toFixed(2)} SD`
+      : '-';
+    document.getElementById('kmsLastZTbu').textContent = (latestMeasure && latestMeasure.zscore_tbu !== null)
+      ? `${Number(latestMeasure.zscore_tbu).toFixed(2)} SD`
+      : '-';
+    document.getElementById('kmsLastZBbtb').textContent = (latestMeasure && latestMeasure.zscore_bbtb !== null)
+      ? `${Number(latestMeasure.zscore_bbtb).toFixed(2)} SD`
+      : '-';
+
+    setSelectValueSafely('modalSelectSpeech', a.status_speech, 'Sesuai Usia');
+    document.getElementById('modalCatatanSpeech').value = a.catatan_speech || '';
+    setSelectValueSafely('modalSelectMotorik', a.status_motorik, 'Normal / Aktif');
+    document.getElementById('modalCatatanMotorik').value = a.catatan_motorik || '';
+    document.getElementById('modalInputMenuSpesifik').value = a.rekomendasi_menu || '';
+    renderMilestoneGuidance(a.usiaBulan);
+
+    const ctxSum = document.getElementById('aiContextSummary');
+    if (ctxSum) {
+      const bbTxt = latestMeasure ? Number(latestMeasure.berat_badan).toFixed(2) : '0.00';
+      const tbTxt = latestMeasure ? Number(latestMeasure.tinggi_badan).toFixed(2) : '0.00';
+      const zTbuTxt = (latestMeasure && latestMeasure.zscore_tbu !== null) ? Number(latestMeasure.zscore_tbu).toFixed(2) : '0.00';
+      ctxSum.textContent = `${a.nama_lengkap} (${a.usiaBulan} bln) | BB ${bbTxt} kg | TB ${tbTxt} cm | Z-TB/U ${zTbuTxt} SD | Speech: ${a.status_speech || 'Sesuai Usia'} | Motorik: ${a.status_motorik || 'Normal'}`;
+    }
+
+    populateResepDropdown(data.resepCatalog || []);
+    renderRekomendasiMpasiTable(data.rekomendasiHistory || []);
+    renderTindakanTable(data.tindakan || []);
+    renderKmsChart(activeKmsMetric);
+  }
+
+  function populateResepDropdown(catalog) {
+    const sel = document.getElementById('modalSelectResepKatalog');
+    if (!sel) return;
+    let html = '<option value="">-- Kustom / Pilih Formula Standar Puskesmas --</option>';
+    catalog.forEach(r => {
+      const label = `${r.nama_resep} (${r.kelompok_usia_bulan} Bln | ${Math.round(r.total_kalori)} kkal, ${Number(r.total_protein).toFixed(1)}g Prot, ${Number(r.total_zat_besi).toFixed(1)}mg Fe)`;
+      html += `<option value="${r.id}" data-menu="${encodeURIComponent(r.nama_resep + ' (' + Math.round(r.total_kalori) + ' kkal, ' + Number(r.total_protein).toFixed(1) + 'g Protein, ' + Number(r.total_zat_besi).toFixed(1) + 'mg Zat Besi) - Komposisi: ' + (r.bahan_list || r.cara_pembuatan))}">${label}</option>`;
+    });
+    sel.innerHTML = html;
+  }
+
+  function pilihResepKatalogModal() {
+    const sel = document.getElementById('modalSelectResepKatalog');
+    if (!sel) return;
+    const opt = sel.options[sel.selectedIndex];
+    const encodedMenu = opt ? opt.getAttribute('data-menu') : null;
+    if (encodedMenu) {
+      document.getElementById('modalInputMenuSpesifik').value = decodeURIComponent(encodedMenu);
+    }
+  }
+
+  function renderRekomendasiMpasiTable(list) {
+    const tbody = document.getElementById('tabelRekomendasiMpasiBody');
+    if (!tbody) return;
+    if (!list || list.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" class="ts-empty-cell">Belum ada riwayat preskripsi pada tabel rekomendasi_diberikan.</td></tr>';
+      return;
+    }
+
+    let html = '';
+    list.forEach(item => {
+      const formulaName = item.nama_resep
+        ? `<span style="display:inline-block; padding:2px 6px; border-radius:3px; background:#EBF2EC; color:#0C2E28; font-weight:600; font-size:0.75rem;">${item.nama_resep}</span>`
+        : '<span style="font-size:0.75rem; color:#475569;">Preskripsi Kustom</span>';
+      const safeCatatan = (item.catatan_kader || '-').replace(/"/g, '&quot;');
+      html += `
+        <tr>
+          <td class="tnum" style="font-weight:600; white-space:nowrap;">${item.tanggal_rekomendasi || '-'}</td>
+          <td>${formulaName}</td>
+          <td style="line-height:1.45;">${item.catatan_kader || '-'}</td>
+          <td style="text-align:center;">
+            <button type="button" class="ts-btn-secondary" style="padding:0.25rem 0.55rem; font-size:0.75rem;"
+              onclick="editRekomendasiMpasiRow(${item.id}, '${item.resep_id || ''}', '${item.tanggal_rekomendasi || ''}', &quot;${safeCatatan}&quot;)">
+              Ubah
+            </button>
+          </td>
+        </tr>
+      `;
+    });
+    tbody.innerHTML = html;
+  }
+
+  function editRekomendasiMpasiRow(id, resepId, tgl, catatan) {
+    document.getElementById('modalRekomendasiId').value = id;
+    document.getElementById('modalSelectResepKatalog').value = resepId || '';
+    if (tgl) document.getElementById('modalTanggalRekomendasi').value = tgl;
+    document.getElementById('modalInputMenuSpesifik').value = catatan;
+    document.getElementById('formMpasiHeading').textContent = `Modifikasi Rekomendasi Menu MPASI (#ID-${id})`;
+    document.getElementById('btnSubmitMpasiModal').textContent = 'Perbarui Rekomendasi Menu (PUT)';
+  }
+
+  function resetFormRekomendasiMpasi() {
+    document.getElementById('modalRekomendasiId').value = '';
+    document.getElementById('modalSelectResepKatalog').value = '';
+    document.getElementById('modalTanggalRekomendasi').value = new Date().toISOString().split('T')[0];
+    document.getElementById('formMpasiHeading').textContent = 'Form Tambah / Modifikasi Rekomendasi Menu MPASI';
+    document.getElementById('btnSubmitMpasiModal').textContent = 'Simpan Rekomendasi Menu MPASI';
+  }
+
+  async function simpanRekomendasiMpasiModal() {
+    if (!currentDetailAnakId) return;
+    const rekId = document.getElementById('modalRekomendasiId').value;
+    const resepId = document.getElementById('modalSelectResepKatalog').value;
+    const tgl = document.getElementById('modalTanggalRekomendasi').value;
+    const menuText = document.getElementById('modalInputMenuSpesifik').value.trim();
+
+    if (!menuText) {
+      alert('Preskripsi menu MPASI spesifik wajib diisi.');
+      return;
+    }
+
+    const method = rekId ? 'PUT' : 'POST';
+    try {
+      const res = await fetch(`/api/v1/balita/${currentDetailAnakId}/rekomendasi-mpasi`, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          rekomendasi_id: rekId ? Number(rekId) : null,
+          resep_id: resepId ? Number(resepId) : null,
+          tanggal_rekomendasi: tgl,
+          catatan_kader: menuText,
+          rekomendasi_menu_spesifik: menuText,
+        }),
+      });
+      const json = await res.json();
+      if (json.sukses) {
+        const fb = document.getElementById('mpasiModalFeedback');
+        if (fb) {
+          fb.textContent = json.pesan || 'Preskripsi menu MPASI berhasil disimpan.';
+          fb.style.display = 'block';
+          setTimeout(() => { fb.style.display = 'none'; }, 3500);
+        }
+        resetFormRekomendasiMpasi();
+        await bukaModalRekamJejak(currentDetailAnakId);
+      } else {
+        alert(json.pesan || 'Gagal menyimpan rekomendasi menu MPASI');
+      }
+    } catch (e) {
+      console.error(e);
+      alert('Terjadi kesalahan saat menyimpan rekomendasi menu MPASI');
+    }
+  }
+
+  function renderTindakanTable(list) {
+    const tbody = document.getElementById('tabelTindakanModalBody');
+    if (!tbody) return;
+    if (list.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" class="ts-empty-cell">Belum ada catatan tindakan klinis untuk balita ini.</td></tr>';
+      return;
+    }
+
+    let html = '';
+    list.forEach(t => {
+      html += `
+        <tr>
+          <td class="tnum" style="font-weight:600;">${t.tanggal_tindakan}</td>
+          <td><span style="display:inline-block; padding:2px 8px; border-radius:3px; background:#EBF2EC; color:#0C2E28; font-weight:600; font-size:0.75rem;">${t.jenis_tindakan}</span></td>
+          <td>${t.petugas_pelaksana || '-'}</td>
+          <td>${t.catatan_tindak_lanjut || '-'}</td>
+        </tr>
+      `;
+    });
+    tbody.innerHTML = html;
+  }
+
+  function toggleFormTindakan() {
+    const el = document.getElementById('formTindakanContainer');
+    if (el) el.style.display = (el.style.display === 'none') ? 'block' : 'none';
+  }
+
+  async function simpanTindakanBaru() {
+    if (!currentDetailAnakId) return;
+    const jenis = document.getElementById('inputJenisTindakan').value;
+    const tgl = document.getElementById('inputTanggalTindakan').value;
+    const petugas = document.getElementById('inputPetugasTindakan').value;
+    const catatan = document.getElementById('inputCatatanTindakan').value;
+
+    try {
+      const res = await fetch(`/api/v1/balita/${currentDetailAnakId}/tindakan`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          jenis_tindakan: jenis,
+          tanggal_tindakan: tgl,
+          petugas_pelaksana: petugas,
+          catatan_tindak_lanjut: catatan
+        })
+      });
+      const json = await res.json();
+      if (json.sukses) {
+        toggleFormTindakan();
+        bukaModalRekamJejak(currentDetailAnakId);
+      } else {
+        alert(json.pesan || 'Gagal menyimpan tindakan');
+      }
+    } catch (e) {
+      console.error(e);
+      alert('Terjadi kesalahan server');
+    }
+  }
+
+  async function loadSpeechMotorikHistory(anakId) {
+    const loadEl = document.getElementById('speechMotorikChartLoading');
+    const errEl = document.getElementById('speechMotorikChartError');
+    const emptyEl = document.getElementById('speechMotorikChartEmpty');
+    const wrapEl = document.getElementById('speechMotorikChartWrap');
+
+    if (loadEl) loadEl.style.display = 'block';
+    if (errEl) errEl.style.display = 'none';
+    if (emptyEl) emptyEl.style.display = 'none';
+    if (wrapEl) wrapEl.style.display = 'none';
+
+    try {
+      const res = await fetch(`/api/v1/balita/${anakId}/history-motorik-speech`);
+      const json = await res.json();
+      if (currentDetailAnakId !== anakId) return;
+      if (loadEl) loadEl.style.display = 'none';
+
+      if (!res.ok || !json.sukses) {
+        const errText = document.getElementById('speechMotorikChartErrorText');
+        if (errText) errText.textContent = json.pesan || 'Gagal memuat riwayat perkembangan balita.';
+        if (errEl) errEl.style.display = 'flex';
+        return;
+      }
+
+      currentSpeechMotorikHistory = json.data || [];
+      updateDevSummaryPills(currentSpeechMotorikHistory);
+      renderSpeechMotorikChart(currentSpeechMotorikHistory);
+    } catch (err) {
+      if (currentDetailAnakId !== anakId) return;
+      if (loadEl) loadEl.style.display = 'none';
+      const errText = document.getElementById('speechMotorikChartErrorText');
+      if (errText) errText.textContent = 'Tidak dapat terhubung ke server untuk memuat riwayat evaluasi.';
+      if (errEl) errEl.style.display = 'flex';
+    }
+  }
+
+  function updateDevSummaryPills(history) {
+    const speechEl = document.getElementById('devLatestSpeechVal');
+    const motorikEl = document.getElementById('devLatestMotorikVal');
+    const countEl = document.getElementById('devTotalEvalCount');
+    if (countEl) countEl.textContent = `${history.length} Sesi`;
+
+    const latest = history.length > 0 ? history[history.length - 1] : null;
+    if (speechEl) {
+      speechEl.textContent = latest
+        ? `Speech: ${latest.status_speech} (${Number(latest.skor_speech)}/3)`
+        : 'Speech: -';
+      speechEl.className = 'ts-dev-pill tnum ' + (
+        latest && Number(latest.skor_speech) === 1
+          ? 'ts-dev-pill-warn'
+          : (latest && Number(latest.skor_speech) === 3 ? 'ts-dev-pill-sage' : '')
+      );
+    }
+    if (motorikEl) {
+      motorikEl.textContent = latest
+        ? `Motorik: ${latest.status_motorik} (${Number(latest.skor_motorik)}/3)`
+        : 'Motorik: -';
+      motorikEl.className = 'ts-dev-pill tnum ' + (
+        latest && Number(latest.skor_motorik) === 1
+          ? 'ts-dev-pill-warn'
+          : (latest && Number(latest.skor_motorik) === 3 ? 'ts-dev-pill-sage' : '')
+      );
+    }
+  }
+
+  function renderSpeechMotorikChart(history) {
+    const emptyEl = document.getElementById('speechMotorikChartEmpty');
+    const wrapEl = document.getElementById('speechMotorikChartWrap');
+    const errEl = document.getElementById('speechMotorikChartError');
+    const canvas = document.getElementById('chartSpeechMotorikCanvas');
+    if (!canvas) return;
+
+    if (chartSpeechMotorikInstance) {
+      chartSpeechMotorikInstance.destroy();
+      chartSpeechMotorikInstance = null;
+    }
+
+    if (errEl && errEl.style.display !== 'none') return;
+
+    if (!history || history.length === 0) {
+      if (wrapEl) wrapEl.style.display = 'none';
+      if (emptyEl) emptyEl.style.display = 'block';
+      return;
+    }
+
+    if (emptyEl) emptyEl.style.display = 'none';
+    if (wrapEl) wrapEl.style.display = 'block';
+
+    const ctx = canvas.getContext('2d');
+    const labels = history.map((h) => `${h.tanggal_evaluasi} (${h.usia_bulan ?? '-'} bln)`);
+    const speechScores = history.map((h) => Number(h.skor_speech));
+    const motorikScores = history.map((h) => Number(h.skor_motorik));
+
+    chartSpeechMotorikInstance = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Tren Speech',
+            data: speechScores,
+            borderColor: '#0C2E28',
+            backgroundColor: '#0C2E28',
+            borderWidth: 2.5,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            pointStyle: 'circle',
+            tension: 0.15,
+          },
+          {
+            label: 'Tren Motorik',
+            data: motorikScores,
+            borderColor: '#4E8752',
+            backgroundColor: '#FFFFFF',
+            pointBorderColor: '#4E8752',
+            pointBorderWidth: 2,
+            borderWidth: 2.2,
+            borderDash: [6, 3],
+            pointRadius: 4.5,
+            pointHoverRadius: 6,
+            pointStyle: 'rectRounded',
+            tension: 0.15,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              color: '#0C2E28',
+              font: { family: 'Inter', size: 11, weight: '600' },
+              usePointStyle: true,
+              boxWidth: 10,
+            },
+          },
+          tooltip: {
+            callbacks: {
+              label(context) {
+                const idx = context.dataIndex;
+                const row = history[idx];
+                if (!row) return `${context.dataset.label}: ${context.parsed.y}`;
+                const isSpeech = context.datasetIndex === 0;
+                const statusText = isSpeech ? row.status_speech : row.status_motorik;
+                return `${context.dataset.label}: ${statusText} (Skor ${context.parsed.y}/3)`;
+              },
+              afterBody(contexts) {
+                if (!contexts || contexts.length === 0) return [];
+                const row = history[contexts[0].dataIndex];
+                if (!row) return [];
+                const notes = [];
+                if (row.catatan_speech) notes.push(`Speech: ${row.catatan_speech}`);
+                if (row.catatan_motorik) notes.push(`Motorik: ${row.catatan_motorik}`);
+                return notes;
+              },
+            },
+          },
+        },
+        scales: {
+          y: {
+            min: 0.7,
+            max: 3.3,
+            afterBuildTicks(axis) {
+              axis.ticks = [{ value: 1 }, { value: 2 }, { value: 3 }];
+            },
+            grid: { color: '#E2E8F0' },
+            ticks: {
+              color: '#334155',
+              font: { family: 'Inter', size: 10, weight: '600' },
+              callback(value) {
+                if (value === 1) return '1: Perlu Stimulasi';
+                if (value === 2) return '2: Sesuai Usia';
+                if (value === 3) return '3: Aktif / Advanced';
+                return '';
+              },
+            },
+          },
+          x: {
+            grid: { color: '#F1F5F9' },
+            ticks: {
+              color: '#475569',
+              font: { family: 'Inter', size: 10 },
+              maxRotation: 0,
+              autoSkip: true,
+            },
+          },
+        },
+      },
+    });
+  }
+
+  async function simpanEvaluasiPerkembangan() {
+    if (!currentDetailAnakId) return;
+    const speech = document.getElementById('modalSelectSpeech').value;
+    const catSpeech = document.getElementById('modalCatatanSpeech').value;
+    const motorik = document.getElementById('modalSelectMotorik').value;
+    const catMotorik = document.getElementById('modalCatatanMotorik').value;
+    const menu = document.getElementById('modalInputMenuSpesifik').value;
+    const tglEvaluasi = document.getElementById('modalTanggalEvaluasi')?.value || new Date().toISOString().split('T')[0];
+    const btn = document.getElementById('btnSimpanPerkembangan');
+    if (btn) btn.disabled = true;
+
+    try {
+      const res = await fetch(`/api/v1/balita/${currentDetailAnakId}/perkembangan`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          status_speech: speech,
+          catatan_speech: catSpeech,
+          status_motorik: motorik,
+          catatan_motorik: catMotorik,
+          rekomendasi_menu_spesifik: menu,
+          tanggal_evaluasi: tglEvaluasi,
+        }),
+      });
+      const json = await res.json();
+      if (json.sukses) {
+        const fb = document.getElementById('perkembanganFeedback');
+        if (fb) {
+          fb.textContent = 'Evaluasi perkembangan bicara (Speech) dan motorik berhasil diperbarui.';
+          fb.style.display = 'block';
+          setTimeout(() => { fb.style.display = 'none'; }, 3500);
+        }
+        await bukaModalRekamJejak(currentDetailAnakId);
+      } else {
+        alert(json.pesan || 'Gagal menyimpan evaluasi perkembangan');
+      }
+    } catch (e) {
+      console.error(e);
+      alert('Terjadi kesalahan server');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  function computeWhoSdValue(l, m, s, z) {
+    const valL = parseFloat(l), valM = parseFloat(m), valS = parseFloat(s);
+    if (Math.abs(valL) < 1e-7) {
+      return Number((valM * Math.exp(valS * z)).toFixed(2));
+    }
+    return Number((valM * Math.pow(1 + valL * valS * z, 1 / valL)).toFixed(2));
+  }
+
+  function renderKmsChart(metric) {
+    activeKmsMetric = metric;
+    ['zscore', 'bbu', 'tbu'].forEach(key => {
+      const btnId = key === 'zscore' ? 'btnChartZscore' : (key === 'bbu' ? 'btnChartBbu' : 'btnChartTbu');
+      const btnEl = document.getElementById(btnId);
+      if (btnEl) {
+        if (key === metric) btnEl.classList.add('active');
+        else btnEl.classList.remove('active');
+      }
+    });
+
+    const canvas = document.getElementById('chartKmsCanvas');
+    if (!canvas || !currentDetailData) return;
+    const ctx = canvas.getContext('2d');
+    if (chartKmsInstance) chartKmsInstance.destroy();
+
+    const measurements = currentDetailData.pengukuran || [];
+    const whoCurves = currentDetailData.whoCurves || [];
+    const labels = measurements.length > 0
+      ? measurements.map(m => `${m.tanggal_ukur} (${m.usia_bulan_ukur ?? '-'} bln)`)
+      : ['Belum Ada Riwayat'];
+
+    let datasets = [];
+
+    if (metric === 'zscore') {
+      const zBbuData = measurements.map(m => m.zscore_bbu !== null ? Number(parseFloat(m.zscore_bbu).toFixed(2)) : 0);
+      const zTbuData = measurements.map(m => m.zscore_tbu !== null ? Number(parseFloat(m.zscore_tbu).toFixed(2)) : 0);
+      const refZero = labels.map(() => 0);
+      const refMin2 = labels.map(() => -2);
+      const refMin3 = labels.map(() => -3);
+
+      datasets = [
+        {
+          label: 'Z-Score BB/U (SD)',
+          data: zBbuData.length > 0 ? zBbuData : [0],
+          borderColor: '#0C2E28',
+          backgroundColor: '#0C2E28',
+          borderWidth: 2.5,
+          pointRadius: 4,
+          tension: 0.15,
+        },
+        {
+          label: 'Z-Score TB/U (SD)',
+          data: zTbuData.length > 0 ? zTbuData : [0],
+          borderColor: '#C85A32',
+          backgroundColor: '#C85A32',
+          borderWidth: 2.5,
+          pointRadius: 4,
+          tension: 0.15,
+        },
+        {
+          label: 'Median WHO (0 SD)',
+          data: refZero,
+          borderColor: '#4E8752',
+          borderWidth: 1.2,
+          borderDash: [5, 5],
+          pointRadius: 0,
+        },
+        {
+          label: 'Ambang Stunted (-2 SD)',
+          data: refMin2,
+          borderColor: '#D97706',
+          borderWidth: 1.2,
+          borderDash: [4, 4],
+          pointRadius: 0,
+        },
+        {
+          label: 'Ambang Severely Stunted (-3 SD)',
+          data: refMin3,
+          borderColor: '#991B1B',
+          borderWidth: 1.2,
+          borderDash: [3, 3],
+          pointRadius: 0,
+        },
+      ];
+    } else {
+      const indCode = metric === 'bbu' ? 'BBU' : 'TBU';
+      const dataValues = measurements.map(m => metric === 'bbu' ? parseFloat(m.berat_badan) : parseFloat(m.tinggi_badan));
+      const refMedian = [];
+      const refMinus2 = [];
+      const refMinus3 = [];
+
+      measurements.forEach(m => {
+        const uBln = Number(m.usia_bulan_ukur || currentDetailData.anak.usiaBulan || 12);
+        const match = whoCurves.find(w => w.indikator === indCode && Number(w.bulan_usia) === uBln);
+        if (match) {
+          refMedian.push(computeWhoSdValue(match.l_value, match.m_value, match.s_value, 0));
+          refMinus2.push(computeWhoSdValue(match.l_value, match.m_value, match.s_value, -2));
+          refMinus3.push(computeWhoSdValue(match.l_value, match.m_value, match.s_value, -3));
+        } else {
+          refMedian.push(null);
+          refMinus2.push(null);
+          refMinus3.push(null);
+        }
+      });
+
+      datasets = [
+        {
+          label: metric === 'bbu' ? 'Berat Badan Balita (kg)' : 'Tinggi Badan Balita (cm)',
+          data: dataValues.length > 0 ? dataValues : [0],
+          borderColor: '#0C2E28',
+          backgroundColor: '#0C2E28',
+          borderWidth: 2.5,
+          pointRadius: 4,
+          tension: 0.15,
+        },
+        {
+          label: 'Median Standar WHO (0 SD)',
+          data: refMedian,
+          borderColor: '#4E8752',
+          borderWidth: 1.5,
+          borderDash: [5, 5],
+          pointRadius: 0,
+        },
+        {
+          label: 'Batas Normal WHO (-2 SD)',
+          data: refMinus2,
+          borderColor: '#D97706',
+          borderWidth: 1.5,
+          borderDash: [4, 4],
+          pointRadius: 0,
+        },
+        {
+          label: 'Garis Merah WHO (-3 SD)',
+          data: refMinus3,
+          borderColor: '#991B1B',
+          borderWidth: 1.5,
+          borderDash: [3, 3],
+          pointRadius: 0,
+        },
+      ];
+    }
+
+    chartKmsInstance = new Chart(ctx, {
+      type: 'line',
+      data: { labels, datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: { font: { family: 'Inter', size: 11, weight: '600' }, boxWidth: 12 }
+          }
+        },
+        scales: {
+          y: {
+            grid: { color: '#E2E8F0' },
+            ticks: { font: { family: 'JetBrains Mono', size: 10 } }
+          },
+          x: {
+            grid: { color: '#F1F5F9' },
+            ticks: { font: { family: 'Inter', size: 10 } }
+          }
+        }
+      }
+    });
+  }
+
+  function setPertanyaanAi(teks) {
+    const inp = document.getElementById('inputPertanyaanAi');
+    if (inp) {
+      inp.value = teks;
+      kirimPertanyaanAiManual();
+    }
+  }
+
+  function kirimPertanyaanAiManual() {
+    const inp = document.getElementById('inputPertanyaanAi');
+    const q = inp ? inp.value.trim() : '';
+    if (!q) {
+      jalankanKonsultasiAiModal('');
+      return;
+    }
+    inp.value = '';
+    jalankanKonsultasiAiModal(q);
+  }
+
+  async function jalankanKonsultasiAiModal(pertanyaanKlinis = '') {
+    if (!currentDetailData) return;
+    const btn = document.getElementById('btnRunAi');
+    const btnSend = document.getElementById('btnSendChatAi');
+    const loader = document.getElementById('aiLoadingIndicator');
+    const resBox = document.getElementById('aiResultContainer');
+    const chatBox = document.getElementById('aiChatHistoryBox');
+
+    if (btn) btn.disabled = true;
+    if (btnSend) btnSend.disabled = true;
+    loader.style.display = 'block';
+
+    if (pertanyaanKlinis && chatBox) {
+      const userBubble = document.createElement('div');
+      userBubble.className = 'ts-chat-bubble-user';
+      userBubble.textContent = pertanyaanKlinis;
+      chatBox.appendChild(userBubble);
+    }
+
+    const a = currentDetailData.anak;
+    const latest = (currentDetailData.pengukuran && currentDetailData.pengukuran.length > 0)
+      ? currentDetailData.pengukuran[currentDetailData.pengukuran.length - 1]
+      : null;
+
+    try {
+      const payload = {
+        anak_id: a.id,
+        nama_anak: a.nama_lengkap,
+        usia_bulan: a.usiaBulan,
+        jenis_kelamin: a.jenis_kelamin,
+        berat_badan: latest ? latest.berat_badan : 0,
+        tinggi_badan: latest ? latest.tinggi_badan : 0,
+        zscore_bbu: latest ? latest.zscore_bbu : 0,
+        zscore_tbu: latest ? latest.zscore_tbu : 0,
+        zscore_bbtb: latest ? latest.zscore_bbtb : 0,
+        status_stunting: latest ? latest.status_stunting : 'Normal',
+        status_gizi: latest ? latest.status_gizi : 'Gizi Baik',
+        indikasi_faltering: latest ? latest.indikasi_faltering : 0,
+        status_speech: a.status_speech || 'Sesuai Usia',
+        catatan_speech: a.catatan_speech || 'Responsif',
+        status_motorik: a.status_motorik || 'Normal / Aktif',
+        catatan_motorik: a.catatan_motorik || 'Aktivitas fisik aktif',
+        riwayat_tindakan: (currentDetailData.tindakan || []).map(t => `${t.tanggal_tindakan}: ${t.jenis_tindakan}`).join(', '),
+        pertanyaan_klinis: pertanyaanKlinis
+      };
+
+      const res = await fetch('/api/v1/ai/konsultasi-stunting', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+
+      loader.style.display = 'none';
+      if (btn) btn.disabled = false;
+      if (btnSend) btnSend.disabled = false;
+
+      if (!json.sukses || !json.data) {
+        alert(json.pesan || 'Gagal memproses rekomendasi AI');
+        return;
+      }
+
+      const rec = json.data;
+      document.getElementById('aiTingkatRisiko').textContent = rec.tingkat_risiko || 'WASPADA';
+      document.getElementById('aiPedomanTag').textContent = rec.pedoman_kemenkes || 'Acuan: Permenkes RI No. 2/2020 & PMBA Kemenkes RI';
+      document.getElementById('aiEvaluasiGizi').textContent = rec.evaluasi_pertumbuhan || rec.ringkasan_klinis || '-';
+      document.getElementById('aiEvaluasiSpeech').textContent = rec.evaluasi_speech_motorik || '-';
+      document.getElementById('aiRekomendasiDokter').textContent = rec.rekomendasi_tindakan_dokter || '-';
+      document.getElementById('aiResepMenu').textContent = rec.resep_takaran_menu || '-';
+      lastAiMenuRecommendation = rec.resep_takaran_menu || '';
+
+      if (chatBox && (pertanyaanKlinis || rec.jawaban_konsultasi)) {
+        const aiBubble = document.createElement('div');
+        aiBubble.className = 'ts-chat-bubble-ai';
+        const titleEl = document.createElement('strong');
+        titleEl.style.color = '#0C2E28';
+        titleEl.textContent = `Respons Konsultasi AI Dokter (${json.model || 'Groq Llama-3.3'}):`;
+        const replyBodyEl = document.createElement('div');
+        replyBodyEl.style.marginTop = '0.3rem';
+        replyBodyEl.textContent = rec.jawaban_konsultasi || rec.rekomendasi_tindakan_dokter || '-';
+        aiBubble.appendChild(titleEl);
+        aiBubble.appendChild(replyBodyEl);
+        chatBox.appendChild(aiBubble);
+      }
+
+      resBox.style.display = 'block';
+    } catch (e) {
+      console.error(e);
+      loader.style.display = 'none';
+      if (btn) btn.disabled = false;
+      if (btnSend) btnSend.disabled = false;
+      alert('Gagal menghubungi AI service');
+    }
+  }
+
+  async function terapkanMenuAiKeBalita() {
+    if (!currentDetailAnakId || !lastAiMenuRecommendation) return;
+    document.getElementById('modalInputMenuSpesifik').value = lastAiMenuRecommendation;
+    await simpanRekomendasiMpasiModal();
+    const menuTabBtn = document.querySelectorAll('.ts-tab-btn')[3];
+    switchModalTab('tabMenu', menuTabBtn);
+  }
+</script>

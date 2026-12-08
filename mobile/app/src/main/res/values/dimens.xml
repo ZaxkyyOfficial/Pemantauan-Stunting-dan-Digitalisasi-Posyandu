@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">16dp</dimen>
+    <dimen name="space_lg">24dp</dimen>
+    <dimen name="space_xl">32dp</dimen>
+
+    <dimen name="screen_margin">16dp</dimen>
+    <dimen name="gutter">12dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+
+    <dimen name="radius_sm">4dp</dimen>
+    <dimen name="radius_md">6dp</dimen>
+    <dimen name="radius_lg">8dp</dimen>
+    <dimen name="radius_xl">8dp</dimen>
+    <dimen name="radius_pill">6dp</dimen>
+
+    <dimen name="touch_target_min">48dp</dimen>
+    <dimen name="btn_height">48dp</dimen>
+    <dimen name="input_height">56dp</dimen>
+    <dimen name="bottom_nav_height">64dp</dimen>
+    <dimen name="fab_size">56dp</dimen>
+
+    <dimen name="text_headline_lg">32sp</dimen>
+    <dimen name="text_headline_md">22sp</dimen>
+    <dimen name="text_headline_sm">18sp</dimen>
+    <dimen name="text_body_lg">16sp</dimen>
+    <dimen name="text_body_md">14sp</dimen>
+    <dimen name="text_body_sm">12sp</dimen>
+    <dimen name="text_label_lg">14sp</dimen>
+    <dimen name="text_label_md">12sp</dimen>
+    <dimen name="text_label_sm">10sp</dimen>
+
+    <dimen name="text_metric_hero">40sp</dimen>
+    <dimen name="text_metric_value">28sp</dimen>
+    <dimen name="text_metric_unit">14sp</dimen>
+
+    <dimen name="elevation_card">0dp</dimen>
+    <dimen name="elevation_raised">0dp</dimen>
+    <dimen name="elevation_fab">0dp</dimen>
+
+    <dimen name="avatar_size_sm">40dp</dimen>
+    <dimen name="avatar_size_md">56dp</dimen>
+    <dimen name="avatar_size_lg">72dp</dimen>
+</resources>

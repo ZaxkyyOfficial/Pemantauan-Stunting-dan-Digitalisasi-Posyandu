@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palet Warna TumbuhSehat: standar Swiss Clinical -->
+
+    <!-- Primary: Forest Green -->
+    <color name="primary">#FF1B5E20</color>
+    <color name="primary_dark">#FF00450D</color>
+    <color name="primary_light">#FF2E7D32</color>
+    <color name="on_primary">#FFFFFFFF</color>
+    <color name="primary_container">#FF1B5E20</color>
+    <color name="on_primary_container">#FF90D689</color>
+
+    <!-- Secondary: Leaf Green -->
+    <color name="secondary">#FF4CAF50</color>
+    <color name="secondary_dark">#FF1B6D24</color>
+    <color name="secondary_container">#FFA0F399</color>
+    <color name="on_secondary">#FFFFFFFF</color>
+    <color name="on_secondary_container">#FF217128</color>
+
+    <!-- Tertiary: Alert Orange -->
+    <color name="tertiary">#FFE65100</color>
+    <color name="tertiary_dark">#FF6C2200</color>
+    <color name="tertiary_container">#FF933100</color>
+    <color name="on_tertiary">#FFFFFFFF</color>
+    <color name="on_tertiary_container">#FFFFB498</color>
+
+    <!-- Supporting: Golden Tan -->
+    <color name="golden_tan">#FFD4AF37</color>
+    <color name="golden_tan_dark">#FFB78103</color>
+
+    <!-- Surface & Background -->
+    <color name="background">#FFF8FAFC</color>
+    <color name="surface">#FFF7F9FB</color>
+    <color name="surface_container">#FFECEEF0</color>
+    <color name="surface_container_low">#FFF2F4F6</color>
+    <color name="on_surface">#FF191C1E</color>
+    <color name="on_surface_variant">#FF41493E</color>
+    <color name="outline">#FF717A6D</color>
+    <color name="outline_variant">#FFC0C9BB</color>
+    <color name="card_border">#FFE2E8F0</color>
+    <color name="card_surface">#FFFFFFFF</color>
+
+    <!-- Error -->
+    <color name="error">#FFBA1A1A</color>
+    <color name="error_container">#FFFFDAD6</color>
+    <color name="on_error">#FFFFFFFF</color>
+
+    <!-- Status Chips -->
+    <color name="chip_normal_bg">#FFE8F5E9</color>
+    <color name="chip_normal_text">#FF2E7D32</color>
+    <color name="chip_warning_bg">#FFFFF8E1</color>
+    <color name="chip_warning_text">#FFB78103</color>
+    <color name="chip_danger_bg">#FFFBE9E7</color>
+    <color name="chip_danger_text">#FFD84315</color>
+
+    <!-- Sync Status -->
+    <color name="sync_green">#FF2E7D32</color>
+    <color name="sync_orange">#FFE65100</color>
+    <color name="sync_grey">#FF64748B</color>
+
+    <!-- Clinical Minimalist Palette (Swiss Functional) -->
+    <color name="spruce">#FF0C2E28</color>
+    <color name="spruce_dark">#FF071C18</color>
+    <color name="spruce_light">#FF16433B</color>
+    <color name="sage">#FF4E8752</color>
+    <color name="sage_muted">#FFEBF2EC</color>
+    <color name="terracotta">#FFC85A32</color>
+    <color name="terracotta_muted">#FFFAECE7</color>
+    <color name="terracotta_dark">#FF9A3815</color>
+    <color name="matte_bone">#FFF8FAFC</color>
+    <color name="slate_dark">#FF1E293B</color>
+    <color name="slate_border">#FF334155</color>
+
+    <!-- Miscellaneous -->
+    <color name="nav_active">#FF1B5E20</color>
+    <color name="nav_inactive">#FF64748B</color>
+    <color name="terracotta_soft_tint">#FFFFF5F2</color>
+    <color name="text_hint">#FF94A3B8</color>
+    <color name="divider">#FFE2E8F0</color>
+    <color name="progress_track">#FFE2E8F0</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>

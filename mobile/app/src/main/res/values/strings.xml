@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TumbuhSehat</string>
+    <string name="app_subtitle">Posyandu Digital</string>
+
+    <!-- Navigation -->
+    <string name="nav_beranda">Beranda</string>
+    <string name="nav_penimbangan">Penimbangan</string>
+    <string name="nav_mpasi">MPASI</string>
+    <string name="nav_rekomendasi">Rekomendasi</string>
+    <string name="nav_profil">Profil</string>
+
+    <!-- Dashboard -->
+    <string name="title_dashboard">Dashboard Kader</string>
+    <string name="greeting_format">Halo, %s</string>
+    <string name="subtitle_pencatatan">Pencatatan antropometri &amp; pemantauan balita hari ini</string>
+    <string name="sesi_aktif">Sesi Aktif</string>
+    <string name="sesi_penimbangan_hari_ini">Sesi Penimbangan Hari Ini</string>
+    <string name="kehadiran_balita">Kehadiran Balita</string>
+    <string name="tercapai_format">%d%% Tercapai</string>
+    <string name="perhatian_khusus">Perhatian Khusus</string>
+    <string name="balita_faltering">Faltering / Indikasi Gizi Kurang</string>
+    <string name="tinjau">Tinjau</string>
+    <string name="btn_input_antropometri">+ Input Antropometri Balita</string>
+    <string name="mode_offline_info">Mendukung mode offline otomatis &amp; sync lokal instan</string>
+    <string name="deteksi_dini_faltering">Deteksi Dini Growth Faltering</string>
+    <string name="lihat_semua">Lihat Semua</string>
+    <string name="bb_tidak_naik">BB Tidak Naik (T)</string>
+    <string name="bb_turun">BB Turun (2T)</string>
+    <string name="buffer_antrean_offline">Status Sinkronisasi Data Posyandu</string>
+    <string name="kesiapan_sinkronisasi">Sinkronisasi Terpadu (Lokal -> Puskesmas -> Cloud)</string>
+    <string name="siap_diunggah">Sinkronisasi Terpadu (Lokal -> Puskesmas -> Cloud)</string>
+    <string name="uji_sinyal">Uji Sinyal</string>
+    <string name="cadangkan_data">Cadangkan Data</string>
+    <string name="sinkronkan_sekarang">Sinkronkan Sekarang</string>
+    <string name="sedang_sinkronisasi">Sedang menyinkronkan data...</string>
+    <string name="sinkron_berhasil">Sinkronisasi offline-first berhasil!</string>
+    <string name="sinkron_gagal">Sinkronisasi gagal. Cek koneksi server.</string>
+    <string name="penimbangan_terakhir">Penimbangan Terakhir</string>
+    <string name="hari_ini">Hari Ini</string>
+    <string name="pending_format">%d Pending</string>
+    <string name="data_antrean_format">%d Data Belum Terkirim</string>
+    <string name="semua_data_tersinkron">Semua Data Tersinkron</string>
+
+    <!-- Input Antropometri -->
+    <string name="title_input_antropometri">Input Antropometri</string>
+    <string name="label_berat_badan">Berat Badan</string>
+    <string name="label_tinggi_badan">Panjang / Tinggi Badan</string>
+    <string name="label_lingkar_kepala">Lingkar Kepala</string>
+    <string name="suffix_kg">kg</string>
+    <string name="suffix_cm">cm</string>
+    <string name="hint_berat">0.00</string>
+    <string name="hint_tinggi">0.0</string>
+    <string name="label_tanggal_ukur">Tanggal Ukur</string>
+    <string name="btn_simpan_hitung">Simpan &amp; Hitung Z-Score</string>
+    <string name="hasil_analisis_gizi">Hasil Analisis Gizi</string>
+    <string name="zscore_bbu">BB/U (Berat)</string>
+    <string name="zscore_tbu">TB/U (Stunting)</string>
+    <string name="zscore_bbtb">BB/TB (Wasting)</string>
+    <string name="status_stunting">Status Stunting</string>
+    <string name="status_gizi">Status Gizi</string>
+    <string name="indikasi_faltering">Indikasi Faltering</string>
+    <string name="pilih_anak">Pilih Anak / Balita</string>
+
+    <!-- Profil Balita -->
+    <string name="title_profil_balita">Detail Rekam Medis</string>
+    <string name="label_usia">USIA</string>
+    <string name="label_tgl_lahir">TGL LAHIR</string>
+    <string name="label_bb_lahir">BB LAHIR</string>
+    <string name="label_pb_lahir">PB LAHIR</string>
+    <string name="label_nik">NIK</string>
+    <string name="status_gizi_terkini">Status Gizi Terkini</string>
+    <string name="log_penimbangan">Log Penimbangan Posyandu</string>
+    <string name="riwayat_ukur">Riwayat Ukur</string>
+    <string name="imunisasi">Imunisasi</string>
+    <string name="sakit_buku">Sakit / Buku</string>
+    <string name="tren_pertumbuhan_kms">Tren Pertumbuhan KMS (BB/U)</string>
+    <string name="imunisasi_vitamin_wajib">Imunisasi &amp; Vitamin Wajib</string>
+    <string name="buka_kms_lengkap">Buka KMS Lengkap</string>
+    <string name="input_pengukuran">+ Input Pengukuran</string>
+
+    <!-- Status Gizi Labels -->
+    <string name="severely_stunted">Sangat Pendek</string>
+    <string name="stunted">Pendek</string>
+    <string name="normal">Normal</string>
+    <string name="gizi_buruk">Gizi Buruk</string>
+    <string name="gizi_kurang">Gizi Kurang</string>
+    <string name="gizi_baik">Gizi Baik</string>
+    <string name="gizi_lebih">Gizi Lebih</string>
+    <string name="perlu_intervensi">PERLU INTERVENSI</string>
+
+    <!-- General -->
+    <string name="bulan_format">%d Bulan</string>
+    <string name="bln_format">%d bln</string>
+    <string name="kg_format">%.2f kg</string>
+    <string name="cm_format">%.1f cm</string>
+    <string name="sd_format">%.2f SD</string>
+    <string name="delta_naik_format">+%.2f kg Naik/N</string>
+    <string name="delta_turun_format">%.2f kg</string>
+    <!-- KMS Digital & Kurva WHO -->
+    <string name="title_kms_digital">KMS Digital WHO</string>
+    <string name="kurva_who_bbu">Kurva Berat Badan Menurut Umur (BB/U)</string>
+    <string name="kurva_who_tbu">Kurva Panjang/Tinggi Badan Menurut Umur (TB/U)</string>
+    <string name="standar_who_child_growth">Standar Pertumbuhan Anak WHO</string>
+    <string name="pita_gizi_baik">Rentang Normal (-2 SD s.d. +2 SD)</string>
+    <string name="pita_garis_merah">Garis Merah (-3 SD)</string>
+    <string name="resep_mpasi_lokal">Rekomendasi MPASI Pangan Lokal</string>
+    <string name="sub_mpasi_lokal">Olahan kaya protein hewani &amp; zat besi untuk percepatan cegah stunting</string>
+    <string name="kalori_format">%d kkal</string>
+    <string name="protein_format">%.1f g protein</string>
+    <string name="zat_besi_format">%.1f mg Fe</string>
+
+    <!-- Sesi Penimbangan & Antrean -->
+    <string name="title_sesi_penimbangan">Antrean Sesi Penimbangan</string>
+    <string name="sub_sesi_penimbangan">Pelaksanaan Posyandu Terintegrasi Hari Ini</string>
+    <string name="cari_balita_hint">Cari nama balita, ibu, atau NIK...</string>
+    <string name="antrean_aktif_format">Antrean #%02d</string>
+    <string name="status_selesai">Selesai Ditimbang</string>
+    <string name="status_menunggu">Menunggu Giliran</string>
+    <string name="aksi_timbang">Timbang</string>
+    <string name="aksi_profil">Lihat Rekam</string>
+    <string name="total_antrean_format">Total %d Balita</string>
+    <string name="selesai_format">%d Selesai</string>
+    <string name="menunggu_format">%d Menunggu</string>
+
+    <string name="data_tertunda_format">%d Data Tertunda</string>
+    <string name="btn_timbang_balita">+ Timbang Balita</string>
+    <string name="simpan_antrean_lokal">Simpan ke Antrean Lokal (Room DB)</string>
+    <string name="filter_semua">Semua</string>
+    <string name="filter_perlu_diukur">Perlu Diukur</string>
+    <string name="filter_selesai_tab">Selesai</string>
+    <string name="filter_faltering_tab">Faltering Alert</string>
+    <string name="estimasi_biaya_format">Estimasi Biaya: Rp %s</string>
+
+    <string name="luring_aktif">Luring Aktif</string>
+    <string name="daring_aktif">Daring Aktif</string>
+    <string name="title_login">Masuk Akun Kader</string>
+    <string name="splash_tagline">Digitalisasi Pemantauan Tumbuh Kembang &amp; Stunting</string>
+    <string name="tagline_posyandu">Posyandu Digital Terintegrasi</string>
+    <string name="masuk_akun_kader">Masuk Akun Kader</string>
+    <string name="sub_masuk_kader">Gunakan akun yang terdaftar di sistem Puskesmas</string>
+    <string name="label_email_username">Email atau Username</string>
+    <string name="label_kata_sandi">Kata Sandi</string>
+    <string name="btn_masuk">Masuk</string>
+    <string name="btn_memverifikasi">Memverifikasi...</string>
+    <string name="btn_tinjau_kasus">Tinjau Kasus</string>
+    <string name="kemenkes_credit">Kementerian Kesehatan RI × TumbuhSehat</string>
+    <string name="peringatan_faltering_title">Peringatan Faltering (T/2T)</string>
+    <string name="status_faltering_alert">FALTERING ALERT</string>
+    <string name="status_gizi_baik">GIZI BAIK</string>
+</resources>

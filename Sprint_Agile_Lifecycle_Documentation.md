@@ -72,6 +72,10 @@ Menyempurnakan antarmuka UI/UX berstandar Clinical Editorial Minimalist, menyaji
 | **TSK-10** | Mobile UI/UX Clinical Editorial | Tim Mobile | Sprint 4 | Penyesuaian antarmuka dengan palet spruce/sage/terracotta, border solid 1dp `#E2E8F0`, dan eliminasi tombol back pada navigation root. |
 | **TSK-11** | KMS Digital & Chart Visualization | Tim Mobile | Sprint 4 | Integrasi MPAndroidChart di `KmsDigitalActivity` dengan kurva standar WHO (+2, 0, -2, -3 SD) dan plot pertumbuhan balita. |
 | **TSK-12** | Quality Assurance & UAT Verification | Semua Tim | Sprint 4 | Pengujian end-to-end skenario offline-ke-online, pengujian brute force rate limiter, verifikasi seeder, dan audit anti-slop. |
+| **TSK-13** | Posyandu Data Isolation & Bottom Nav Modernization | Tim Mobile | Sprint 4 | Isolasi data balita per Posyandu di profil kader (`AnakDao.kt`), eliminasi pill indicator nav bawah (`@null`), standardisasi tinggi 64dp, warna Spruce/Slate, dan tombol logout terracotta. |
+| **TSK-14** | Status Sinkronisasi Terpadu & Multi-Tier Sync | Tim Mobile & Backend | Sprint 4 | Penamaan kartu "Status Sinkronisasi Data Posyandu", badge dinamis "X Data Belum Terkirim" / "Semua Data Tersinkron", push tindakan klinis, speech/motorik, pembaruan `waktu_sync_terakhir`, dan replikasi Supabase. |
+| **TSK-15** | Rekam Jejak Balita & Groq AI Clinical Assistant | Tim Mobile & Backend | Sprint 4 | Pembuatan `DetailRekamJejakBalitaActivity`, kurva KMS WHO LMS multi-SD, evaluasi status speech/motorik, pencatatan rekam tindakan balita, resep MPASI personalisasi, dan integrasi Groq AI. |
+| **TSK-16** | Dashboard Web Live Real-Time & Modal Surveilans | Tim Web & Backend | Sprint 4 | Auto-refresh 10s dengan badge "LIVE REAL-TIME", kalkulasi tren stunting dinamis 6 bulan, status gawai aktif riil, kolom speech/motorik/tindakan/menu di tabel balita, dan modal rekam jejak terpadu. |
 
 ---
 
@@ -112,6 +116,10 @@ Menyempurnakan antarmuka UI/UX berstandar Clinical Editorial Minimalist, menyaji
 - [x] **Pengujian Skenario UAT Transisi Offline-ke-Online**: Verifikasi alur mutasi Room DB lokal yang tersimpan instan dan ditransmisikan transaksional ke REST API gateway.
 - [x] **Kalibrasi Performa Antrean Sinkronisasi**: Verifikasi idempotensi mutasi batch `/api/v1/sync/push` bebas duplikasi entitas.
 - [x] **Pemantauan Telemetry Log Worker Replikasi**: Penanganan graceful degradasi saat cloud server offline.
+- [x] **Isolasi Data Posyandu Mobile & Audit Navigasi**: Query Room DB `getAnakByPosyandu` difilter ketat `WHERE posyandu_id = :posyanduId` sehingga kader Mawar 1 hanya melihat balita posyandu binaannya. Bottom Navigation Bar distandarkan setinggi 64dp dengan `itemActiveIndicatorStyle = @null`, border atas 1dp solid `#E2E8F0`, teks berlabel presisi tanpa tabrakan ikon, dan tombol keluar akun solid Terracotta `#C85A32`.
+- [x] **Redesain Kartu Sinkronisasi & Multi-Tier Sync**: Penamaan kartu diperbarui menjadi "Status Sinkronisasi Data Posyandu" dengan badge adaptif ("X Data Belum Terkirim" atau "Semua Data Tersinkron" berwarna Sage Green `#4E8752`) dan subjudul "Sinkronisasi Terpadu (Lokal -> Puskesmas -> Cloud)". Tombol "Sinkronkan Sekarang" mengeksekusi push transaksional seluruh mutasi balita, pengukuran, rekam tindakan, dan evaluasi perkembangan, memperbarui `waktu_sync_terakhir` pada `perangkat_kader`, serta diteruskan ke Supabase Cloud.
+- [x] **Halaman Rekam Jejak Balita Lengkap & Asisten AI Groq Mobile**: `DetailRekamJejakBalitaActivity` terintegrasi dengan MPAndroidChart untuk visualisasi KMS terhadap standar WHO (+2, 0, -2, -3 SD) dengan toggle BB/U dan TB/U, kartu evaluasi perkembangan Speech & Motorik, riwayat rekam tindakan intervensi balita (PMT, Vitamin A, Obat Cacing, Imunisasi, Konseling, Rujukan) beserta form dialog pencatatan baru, resep MPASI personalisasi lokal, dan integrasi konsultasi AI klinis via Groq API.
+- [x] **Dashboard Web Puskesmas Live Real-Time & Modal Surveilans**: Eliminasi data hardcoded pada `dashboard.ejs` dan `anak.ejs`. Gawai kader aktif dihitung secara riil dari perangkat yang aktif/login, tren prevalensi stunting per desa diagregasikan secara dinamis dari database 6 bulan terakhir, nilai BB, TB, dan Z-score asli ditampilkan pada tabel sasaran balita. Ditambahkan mekanisme auto-refresh polling 10 detik dengan badge animasi "LIVE REAL-TIME", serta modal pop-up rekam jejak lengkap balita dengan tab KMS Chart, Tindakan Bayi, Speech & Motorik, Menu Personal, dan konsultasi AI dokter Puskesmas.
 
 ---
 
@@ -174,3 +182,30 @@ Berikut adalah daftar kredensial akun resmi hasil eksekusi seeder bersih (`backe
    - Periksa 3 kotak status Z-Score (TB/U Stunting, BB/U Berat, BB/TB Wasting) terpisah rapi dengan hairline border 1dp `#E2E8F0`.
 4. Kurva KMS Digital (`KmsDigitalActivity`):
    - Buka halaman KMS Digital: Kurva LineChart membaca riwayat penimbangan dari Room DB dan memetakan titik koordinat secara langsung di atas kurva standar WHO (Z-score +2, 0, -2, -3 SD).
+
+### Skenario 4: Verifikasi Rekam Jejak Balita & Asisten AI Groq (Mobile Android)
+1. Buka halaman Beranda, Daftar Binaan di Profil Kader, atau Sesi Penimbangan di aplikasi Android.
+2. Klik salah satu item kartu balita (misal: "Ahmad Fauzi").
+3. Aplikasi akan membuka halaman `DetailRekamJejakBalitaActivity`:
+   - **Grafik Pertumbuhan KMS**: Visualisasi kurva pertumbuhan balita dengan garis standar WHO (+2, 0, -2, -3 SD) dan tombol switch antara BB/U dan TB/U.
+   - **Evaluasi Speech & Motorik**: Menampilkan badge status bicara dan motorik saat ini. Klik tombol **Ubah Status** untuk memperbarui status dan catatan klinis.
+   - **Rekam Tindakan Balita**: Menampilkan riwayat intervensi yang diterima bayi. Klik tombol **+ Catat Tindakan Baru** untuk mencatat PMT Pemulihan, Vitamin A, Obat Cacing, Imunisasi, Konseling, atau Rujukan Puskesmas.
+   - **Rekomendasi Menu Lokal Spesifik**: Menampilkan resep dan takaran MPASI sesuai usia dan kondisi gizi balita.
+   - **Asisten AI Klinis Groq**: Klik tombol **"Analisis Kondisi & Rekomendasi Dokter (AI)"**. Sistem mengirim data klinis ke endpoint `/api/v1/ai/konsultasi-stunting` dan menampilkan diagnosis terstruktur, evaluasi perkembangan, tindakan medis puskesmas, dan resep menu harian secara instan.
+4. Klik **Sinkronkan Sekarang** di Beranda: Data evaluasi speech, motorik, dan rekam tindakan langsung dikirim ke backend Express dan direplikasi ke Supabase.
+
+### Skenario 5: Verifikasi Web Dashboard Puskesmas Live Real-Time & Modal Rekam Jejak
+1. Buka `http://localhost:3000/dashboard` di peramban.
+2. Amati badge **"LIVE REAL-TIME"** berkedip hijau di samping judul dashboard.
+3. Amati kartu KPI:
+   - "Gawai Kader Aktif" menampilkan jumlah riil perangkat kader yang terdaftar dan aktif.
+   - Grafik "Tren Prevalensi Stunting per Desa" menampilkan tren 6 bulan dinamis hasil agregasi SQL per posyandu/desa, bukan angka statis 25%.
+   - Tabel balita berisiko menampilkan nilai BB, TB, Z-Score, Speech, Motorik, Tindakan Terakhir, dan Menu Rekomendasi secara spesifik per anak.
+4. Klik salah satu baris balita di tabel dashboard atau di halaman `/anak-web`:
+   - Modal Rekam Jejak Terpadu Balita akan terbuka dengan 5 tab interaktif:
+     1. **Grafik KMS**: Chart.js interaktif dengan garis deviasi standar WHO (+2, 0, -2, -3 SD).
+     2. **Rekam Tindakan**: Riwayat tindakan medis balita beserta form input tindakan intervensi baru.
+     3. **Speech & Motorik**: Formulir pemantauan status bicara dan motorik anak.
+     4. **Menu MPASI**: Rekomendasi makanan bergizi berbasis pangan lokal spesifik usia anak.
+     5. **Konsultasi AI Klinis**: Tombol untuk memicu analisis cerdas Groq API dengan output rekomendasi dokter puskesmas.
+5. Saat kader melakukan "Sinkronkan Sekarang" di HP, angka KPI, grafik tren, dan baris tabel di dashboard web akan terbarui secara otomatis setiap 10 detik tanpa perlu merefresh halaman peramban.

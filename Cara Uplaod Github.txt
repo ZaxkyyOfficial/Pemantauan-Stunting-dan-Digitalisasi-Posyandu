@@ -1,0 +1,42 @@
+Langkah 1: Inisialisasi Git Terlebih Dahulu
+Bash
+git init
+Setelah perintah ini dijalankan, Git akan merespons Initialized empty Git repository in D:/.../.git/.
+
+Langkah 2: Hubungkan ke Remote Repositori GitHub
+Bash
+git remote add origin https://github.com/ZaxkyyOfficial/Pemantauan-Stunting-dan-Digitalisasi-Posyandu.git
+git branch -M main
+
+Langkah 3: Upload Anggota 1 (Lana & Romiz - Bagian Backend)
+Bash
+git config user.name "LanaRomiz"
+git config user.email "lanaromiz@gmail.com"
+git add backend/ db_posyandu_stunting.sql db_supabase_schema.sql README.md
+git commit -m "feat(backend): implement express core, who box-cox engine, and security middlewares"
+git push -u origin main
+(Saat diminta login GitHub, masukkan akun GitHub Anda / personal access token).
+
+Langkah 4: Upload Anggota 2 (Zaky - Bagian Android Core & DevOps)
+Bash
+git config user.name "ZaxkyyOfficial"
+git config user.email "zaky@example.com"
+git add mobile/app/src/main/res/xml/ mobile/build.gradle.kts Sprint_Agile_Lifecycle_Documentation.md
+git commit -m "feat(mobile): setup room database, local z-score engine, and network security"
+git push origin main
+
+Langkah 5: Upload Anggota 3 (Esy - Bagian SyncWorker)
+Bash
+git config user.name "Esy"
+git config user.email "esy@example.com"
+git add mobile/app/src/main/java/.../worker/ backend/src/services/supabaseSyncService.js
+git commit -m "feat(sync): implement two-way sync orchestration and android workmanager queue"
+git push origin main
+
+Langkah 6: Upload Anggota 4 (Aldo - Bagian UI/UX)
+Bash
+git config user.name "Aldo"
+git config user.email "aldo@example.com"
+git add mobile/app/src/main/res/layout/ backend/src/views/
+git commit -m "feat(ui): refine clinical editorial design, mpandroidchart kms, and export e-ppgbm"
+git push origin main

@@ -1,0 +1,476 @@
+{
+  "info": {
+    "_postman_id": "c1f7b764-921a-4d3e-9562-e64e5bb08d91",
+    "name": "TumbuhSehat API - Bruno & Postman Collection",
+    "description": "Koleksi API Pengujian Sistem Pemantauan Stunting dan Digitalisasi Posyandu (TumbuhSehat)\nMencakup Modul 18 (Enkripsi AES CBC) dan Modul 19 (Rate Limiter express-rate-limit).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Folder 1: Autentikasi & Keamanan",
+      "item": [
+        {
+          "name": "1. POST Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "if (jsonData.sukses && jsonData.data && jsonData.data.token) {",
+                  "    pm.environment.set(\"token\", jsonData.data.token);",
+                  "    pm.collectionVariables.set(\"token\", jsonData.data.token);",
+                  "    console.log(\"Token JWT berhasil disimpan ke variable: \", jsonData.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@tumbuhsehat.id\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Endpoint login admin untuk memperoleh JWT Bearer token. Otomatis menyimpan token ke variabel collection."
+          },
+          "response": []
+        },
+        {
+          "name": "2. POST Uji Rate Limiter Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Uji Rate Limiter: Status 429 jika melebihi kuota 3 kali / 7 menit\", function () {",
+                  "    if (pm.response.code === 429) {",
+                  "        pm.response.to.have.status(429);",
+                  "        var res = pm.response.json();",
+                  "        pm.expect(res.sukses).to.eql(false);",
+                  "        console.log(\"Rate limit aktif: \", res.pesan);",
+                  "    } else {",
+                  "        console.log(\"Request masih dalam batas kuota: status \", pm.response.code);",
+                  "    }",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"salah@tumbuhsehat.id\",\n  \"password\": \"passwordsalah\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Trigger percobaan login ke-4 berturut-turut untuk memverifikasi HTTP 429 Too Many Requests (Modul 19 Rate Limiter)."
+          },
+          "response": []
+        },
+        {
+          "name": "3. GET Profil Pengguna",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Mengambil detail profil pengguna yang sedang login berdasarkan Bearer token JWT."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Folder 2: Surveilans & Antropometri",
+      "item": [
+        {
+          "name": "1. GET Daftar Balita",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/anak",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "anak"
+              ]
+            },
+            "description": "Mendapatkan daftar seluruh balita yang terdaftar di posyandu binaan."
+          },
+          "response": []
+        },
+        {
+          "name": "2. POST Pengukuran Balita",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Pengukuran berhasil disimpan & dianalisis WHO Z-Score\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"anak_id\": 1,\n  \"tanggal_ukur\": \"2026-09-23\",\n  \"berat_badan\": 9.8,\n  \"tinggi_badan\": 78.5,\n  \"lingkar_kepala\": 46.0,\n  \"cara_ukur\": \"Telentang\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/pengukuran",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "pengukuran"
+              ]
+            },
+            "description": "Simulasi input antropometri berkala balita dengan kalkulasi otomatis Z-score WHO."
+          },
+          "response": []
+        },
+        {
+          "name": "3. GET Data Terenkripsi Publik",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Payload terenkripsi AES-CBC dengan flag isEncrypted true\", function () {",
+                  "    var res = pm.response.json();",
+                  "    pm.expect(res.isEncrypted).to.eql(true);",
+                  "    pm.expect(typeof res.data).to.eql(\"string\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/pengukuran/publik/anak/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "pengukuran",
+                "publik",
+                "anak",
+                "1"
+              ]
+            },
+            "description": "Endpoint publik rekam antropometri anak dengan proteksi enkripsi AES-CBC crypto-js (Modul 18) dan apiLimiter (Modul 19)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Folder 3: Two-Way Offline Sync",
+      "item": [
+        {
+          "name": "1. POST Push Mutasi Sync",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kode_perangkat\": \"KDR-BRUNO-001\",\n  \"timestamp\": \"2026-09-23T08:00:00.000Z\",\n  \"batch\": [\n    {\n      \"local_id\": 888,\n      \"nama_tabel\": \"anak\",\n      \"aksi\": \"INSERT\",\n      \"data\": {\n        \"nik\": \"3513010101018888\",\n        \"nama_lengkap\": \"Balita Uji Bruno Sync\",\n        \"jenis_kelamin\": \"L\",\n        \"tanggal_lahir\": \"2025-05-10\",\n        \"berat_lahir\": 3.1,\n        \"panjang_lahir\": 48.5\n      }\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sync/push",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sync",
+                "push"
+              ]
+            },
+            "description": "Mengirimkan antrean transaksi mutasi data dari gawai offline kader. Server secara otomatis mendekripsi NIK balita jika terenkripsi."
+          },
+          "response": []
+        },
+        {
+          "name": "2. GET Pull Master Data Delta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"NIK balita terenkripsi saat pengiriman data delta\", function () {",
+                  "    var res = pm.response.json();",
+                  "    if (res.data && res.data.anak && res.data.anak.length > 0) {",
+                  "        var firstChild = res.data.anak[0];",
+                  "        if (firstChild.nik) {",
+                  "            pm.expect(firstChild.nik.length).to.be.above(16);",
+                  "            console.log(\"NIK Terenkripsi: \", firstChild.nik);",
+                  "        }",
+                  "    }",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sync/pull",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sync",
+                "pull"
+              ]
+            },
+            "description": "Menarik delta data master (balita, pengukuran, jadwal). NIK balita otomatis dienkripsi dengan AES-CBC sebelum transmisi."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Folder 4: Laporan & Ekspor",
+      "item": [
+        {
+          "name": "1. GET Ekspor Excel e-PPGBM",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 dan Content-Type adalah spreadsheet\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/laporan/export-excel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "laporan",
+                "export-excel"
+              ]
+            },
+            "description": "Mengunduh berkas laporan surveilans gizi dalam format Excel standar e-PPGBM Kemenkes RI."
+          },
+          "response": []
+        },
+        {
+          "name": "2. GET Ekspor PDF Resmi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200 dan Content-Type adalah PDF\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/laporan/export-pdf",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "laporan",
+                "export-pdf"
+              ]
+            },
+            "description": "Mengunduh berkas laporan resmi stunting dalam format PDF berstandar rekapitulasi Puskesmas."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

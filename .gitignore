@@ -1,0 +1,9 @@
+﻿
+# Build & cache artifacts
+**/build/
+mobile/.gradle/
+mobile/.idea/
+__pycache__/
+*.pyc
+.vscode/
+mobile/local.properties
